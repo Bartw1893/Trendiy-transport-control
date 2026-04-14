@@ -1,0 +1,3320 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trendiy · Transport Control</title>
+<style>:root {--bg:#f5f4f0;--surface:#ffffff;--surface2:#f0efe9;--border:#e2e0d8;--text:#1a1916;--muted:#7a7870;--accent:#1a3a2a;--accent2:#2d6a4a;--green:#2d6a4a;--green-light:#eaf4ee;--green-text:#1a4a30;--amber:#92600a;--amber-light:#fef3e2;--red:#8b1a1a;--red-light:#fef0f0;--blue:#1a3a6a;--blue-light:#eaf0fa;--radius:10px;--shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04)} *{box-sizing:border-box;margin:0;padding:0} body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;margin:0;padding:0} .sidebar{width:220px;min-height:100vh;background:var(--accent);display:flex;flex-direction:column;flex-shrink:0;position:fixed;top:0;left:0;bottom:0;z-index:50;overflow-y:auto;overflow-x:hidden} .sidebar-logo{padding:20px 18px 16px;border-bottom:1px solid rgba(255,255,255,.1)} .sidebar-logo .brand{font-size:13px;font-weight:600;color:#fff;letter-spacing:.02em} .sidebar-logo .sub{font-size:10px;color:rgba(255,255,255,.5);margin-top:1px;letter-spacing:.08em;text-transform:uppercase} .nav{flex:1;padding:10px 0;overflow-y:auto;overflow-x:hidden} .nav-section{font-size:9px;font-weight:600;color:rgba(255,255,255,.35);letter-spacing:.12em;text-transform:uppercase;padding:12px 18px 4px} .nav-item{display:flex;align-items:center;gap:9px;padding:8px 18px;color:rgba(255,255,255,.65);cursor:pointer;font-size:13px;border-left:2px solid transparent;transition:all .15s} .nav-item:hover{color:#fff;background:rgba(255,255,255,.06)} .nav-item.active{color:#fff;border-left-color:#6ecf9a;background:rgba(255,255,255,.08);font-weight:500} .nav-item .icon{font-size:14px;width:16px;text-align:center;opacity:.8} .sidebar-footer{padding:14px 18px;border-top:1px solid rgba(255,255,255,.1)} .user-info{display:flex;align-items:center;gap:9px} .avatar{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff;flex-shrink:0} .user-name{font-size:12px;color:rgba(255,255,255,.8);font-weight:500} .user-role{font-size:10px;color:rgba(255,255,255,.4)} .main{margin-left:220px;height:100vh;display:block;width:calc(100% - 220px);position:fixed;top:0;right:0;overflow-y:auto;overflow-x:hidden} .topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:0 24px;height:50px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;flex-shrink:0} .topbar-title{font-size:15px;font-weight:600} .topbar-meta{font-size:12px;color:var(--muted)} .topbar-right{display:flex;align-items:center;gap:12px} .dot-badge{display:flex;align-items:center;gap:6px;background:var(--green-light);color:var(--green-text);border-radius:20px;padding:4px 10px;font-size:11px;font-weight:500} .dot-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--green)} .page{padding:20px 24px;display:none;position:relative} .page.active{display:block !important;visibility:visible !important;opacity:1 !important} .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)} .card-head{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap} .card-title{font-size:13px;font-weight:600} .card-sub{font-size:11px;color:var(--muted);margin-top:1px} .card-body{padding:20px} .grid2{display:grid;grid-template-columns:repeat(2,minmax(220px,1fr));gap:12px} .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px} .grid4{display:grid;grid-template-columns:repeat(4,minmax(140px,1fr));gap:12px} .metric-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)} .metric-label{font-size:11px;color:var(--muted);font-weight:500} .metric-value{font-size:22px;font-weight:300;color:var(--text);margin:4px 0 2px;font-family:'SF Mono','Menlo','Courier New',monospace;letter-spacing:-.02em} .metric-delta{font-size:11px} .delta-up{color:var(--green)} .delta-down{color:var(--red)} .delta-neu{color:var(--muted)} .table-wrap{overflow-x:auto} table{width:100%;border-collapse:collapse;font-size:13px} th{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding:10px 14px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap;background:var(--surface2)} td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--text)} tr:last-child td{border-bottom:none} tr:hover td{background:var(--surface2)} .badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;padding:2px 8px;border-radius:20px} .badge-green{background:var(--green-light);color:var(--green-text)} .badge-amber{background:var(--amber-light);color:var(--amber)} .badge-red{background:var(--red-light);color:var(--red)} .badge-blue{background:var(--blue-light);color:var(--blue)} .badge-gray{background:var(--surface2);color:var(--muted)} .btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:7px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);transition:all .15s;font-family:inherit} .btn:hover{background:var(--surface2)} .btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)} .btn-primary:hover{background:var(--accent2)} .btn-sm{padding:5px 10px;font-size:12px} .form-group{margin-bottom:14px} label{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-bottom:5px} input,select{width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:7px;font-family:inherit;font-size:13px;color:var(--text);background:var(--surface);outline:none;transition:border-color .15s} input:focus,select:focus{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(45,106,74,.1)} input[type=range]{padding:0;border:none;background:transparent;box-shadow:none} .section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px} .section-title{font-size:15px;font-weight:600} .section-sub{font-size:12px;color:var(--muted);margin-top:1px} .alert{border-radius:var(--radius);padding:12px 16px;font-size:13px;margin-bottom:16px;display:flex;align-items:flex-start;gap:10px} .alert-amber{background:var(--amber-light);color:var(--amber);border:1px solid #f5c87a} .alert-green{background:var(--green-light);color:var(--green-text);border:1px solid #9fd9b4} .dot-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden} .dot-header{background:var(--accent);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between} .dot-header .label{font-size:12px;font-weight:600;letter-spacing:.04em} .dot-header .price{font-family:'SF Mono','Menlo','Courier New',monospace;font-size:18px;font-weight:500} .dot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;min-width:0} .dot-item{padding:10px 12px;border-right:1px solid var(--border);border-bottom:1px solid var(--border)} .dot-item:nth-child(3n){border-right:none} .dot-item .carrier{font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em} .dot-item .pct{font-size:20px;font-weight:300;font-family:'SF Mono','Menlo','Courier New',monospace;color:var(--text);margin:2px 0} .dot-item .updated{font-size:10px;color:var(--muted)} .dot-slider-row{padding:12px 16px;background:var(--surface2);border-top:1px solid var(--border);display:flex;align-items:center;gap:12px} .dot-slider-row label{font-size:12px;color:var(--muted);white-space:nowrap;margin:0} .dot-slider-row input[type=range]{flex:1} .dot-slider-val{font-family:'SF Mono','Menlo','Courier New',monospace;font-size:13px;font-weight:500;min-width:52px;text-align:right} .calc-result{background:var(--accent);color:#fff;border-radius:var(--radius);padding:16px 20px;margin-top:14px} .calc-result .total-label{font-size:11px;color:rgba(255,255,255,.6);margin-bottom:4px} .calc-result .total-val{font-size:30px;font-weight:300;font-family:'SF Mono','Menlo','Courier New',monospace} .calc-breakdown{margin-top:10px;display:flex;flex-direction:column;gap:4px} .calc-row{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.75)} .calc-row.total-row{font-weight:600;color:#fff;border-top:1px solid rgba(255,255,255,.2);padding-top:6px;margin-top:2px} .best-row td{background:var(--green-light) !important} .best-row td:first-child{border-left:3px solid var(--green)} .match-ok{color:var(--green);font-weight:500} .match-warn{color:var(--amber);font-weight:500} .match-err{color:var(--red);font-weight:500} .inv-tabs{display:flex;gap:6px;margin-bottom:14px} .inv-tab{padding:6px 14px;border-radius:6px;border:0.5px solid var(--border);cursor:pointer;font-size:13px;background:var(--surface);color:var(--muted)} .inv-tab.active{background:var(--surface2);color:var(--text);font-weight:500} .mb12{margin-bottom:12px} .mb20{margin-bottom:20px} .mt12{margin-top:12px} .mt20{margin-top:20px} .flex{display:flex} .gap8{gap:8px} .gap12{gap:12px} .items-center{align-items:center} .justify-between{justify-content:space-between} .text-muted{color:var(--muted)} .text-mono{font-family:'SF Mono','Menlo','Courier New',monospace} .font-medium{font-weight:500} .hidden{display:none} .w100{width:100%} hr.divider{border:none;border-top:1px solid var(--border);margin:16px 0} #welcome-overlay {animation:fadeIn .2s ease} @keyframes fadeIn {from {opacity:0 } to {opacity:1 } } .gauge-wrap {background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 16px;text-align:center;box-shadow:var(--shadow)} .gauge-carrier {font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px} .gauge-svg {display:block;margin:0 auto} .gauge-score {font-size:22px;font-weight:300;font-family:'SF Mono','Menlo','Courier New',monospace;margin:4px 0 2px} .gauge-label {font-size:10px;color:var(--muted)} .vr-card {background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:14px;box-shadow:var(--shadow)} .vr-card-head {padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between} .vr-carrier-name {font-size:15px;font-weight:600} .vr-overall {font-size:13px;font-weight:500} .vr-scores {display:grid;grid-template-columns:repeat(5,1fr);gap:0} .vr-score-item {padding:12px 10px;border-right:1px solid var(--border);text-align:center} .vr-score-item:last-child {border-right:none} .vr-score-label {font-size:10px;color:var(--muted);margin-bottom:6px;line-height:1.3} .vr-score-val {font-size:18px;font-weight:500;font-family:'SF Mono','Menlo','Courier New',monospace} .vr-score-auto {font-size:9px;margin-top:2px} .vr-manual-row {padding:12px 18px;border-top:1px solid var(--border);display:flex;gap:16px;flex-wrap:wrap;align-items:center} .vr-manual-label {font-size:12px;color:var(--muted);min-width:140px} .star-row {display:flex;gap:3px} .star {font-size:20px;cursor:pointer;color:#e0ddd8;transition:color .1s;-webkit-tap-highlight-color:transparent} .star.on {color:#f0b429} .vr-notes {width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-size:12px;font-family:inherit;resize:vertical;min-height:52px} .vr-save-btn {padding:5px 12px;background:var(--accent);color:#fff;border:none;border-radius:6px;font-size:12px;cursor:pointer;font-family:inherit} @media (max-width:600px) {.sidebar {width:100%;min-height:auto;position:fixed;top:auto;bottom:0;left:0;right:0;z-index:100;flex-direction:row;height:52px;border-top:1px solid rgba(255,255,255,.15)} .sidebar-logo {display:none} .sidebar-footer {display:none} .nav {flex-direction:row;padding:0;flex:1;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none} .nav::-webkit-scrollbar {display:none} .nav-section {display:none} .nav-item {flex-direction:column;padding:4px 8px;font-size:9px;gap:1px;border-left:none;border-top:2px solid transparent;white-space:nowrap;min-width:52px;text-align:center;align-items:center;justify-content:center} .nav-item.active {border-left:none;border-top-color:#6ecf9a} .nav-item .icon {font-size:16px;width:auto} .main {margin-left:0;margin-bottom:52px} .topbar {padding:0 14px;height:46px} .topbar-right {display:none} .page {padding:12px} .grid2,.grid3,.grid4 {grid-template-columns:1fr !important} .dot-grid {grid-template-columns:1fr 1fr} .vr-scores {grid-template-columns:1fr 1fr !important} input,select {font-size:16px !important} } </style>
+</head>
+<body>
+
+<!-- ══ WELKOMST MODAL ══ -->
+<div id="welcome-overlay" onclick="if(event.target===this)closeWelcome()" ontouchend="if(event.target===this)closeWelcome()" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:1000;align-items:flex-start;justify-content:center;padding:16px;overflow-y:auto;-webkit-overflow-scrolling:touch;">
+  <div style="background:#fff;border-radius:14px;width:100%;max-width:520px;margin:auto;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3);">
+    <!-- Header -->
+    <div style="background:#1a3a2a;padding:18px 22px 14px;">
+      <div style="font-size:10px;font-weight:600;color:rgba(255,255,255,.5);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px">Trendiy B.V. · Nunspeet</div>
+      <div id="welcome-title" style="font-size:20px;font-weight:500;color:#fff;margin-bottom:2px">Transport Control</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.6)">Tarief- en factuurbeheertool · 2026</div>
+    </div>
+    <!-- Body -->
+    <div style="padding:18px 22px;">
+      <p id="welcome-intro-text" style="font-size:13px;color:#4a4a46;line-height:1.6;margin-bottom:16px">Welkom bij de Trendiy Transport Control tool. Hiermee kun je snel transporttarieven berekenen, vervoerders vergelijken en facturen controleren aan de hand van de officiële tariefkaarten en DOT-formules.</p>
+
+      <!-- Stappen compact -->
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">
+        <div style="display:flex;gap:10px;align-items:flex-start">
+          <div style="background:#1a3a2a;color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0;">1</div>
+          <div><div id="welcome-step1-title" style="font-size:13px;font-weight:500;color:#1a1916">Open lokaal in Chrome of Edge</div><div id="welcome-step1-desc" style="font-size:11px;color:#7a7870;margin-top:1px">Download via SharePoint en open door te dubbelklikken. Werkt offline.</div></div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:flex-start">
+          <div style="background:#1a3a2a;color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0;">2</div>
+          <div><div id="welcome-step2-title" style="font-size:13px;font-weight:500;color:#1a1916">Stel de actuele dieselprijs in</div><div id="welcome-step2-desc" style="font-size:11px;color:#7a7870;margin-top:1px">Gebruik de schuifbalk op het Dashboard. TLN publiceert elke maandag een nieuwe prijs.</div></div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:flex-start">
+          <div style="background:#1a3a2a;color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0;">3</div>
+          <div><div id="welcome-step3-title" style="font-size:13px;font-weight:500;color:#1a1916">Gebruik de sidebar voor navigatie</div><div id="welcome-step3-desc" style="font-size:11px;color:#7a7870;margin-top:1px">Tarief berekenen · Factuur controleren · DOT-formules</div></div>
+        </div>
+      </div>
+
+      <!-- Vervoerders compact -->
+      <div style="background:#f5f4f0;border-radius:8px;padding:10px 14px;margin-bottom:16px">
+        <div id="welcome-rates-title" style="font-size:10px;font-weight:600;color:#7a7870;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Ingebouwde tarieven 2026</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;font-size:12px;color:#4a4a46">
+          <div>🇳🇱🇧🇪 <strong>Ploeger</strong> — NL/BE</div>
+          <div>🇪🇸 <strong>Heppner</strong> — Spanje</div>
+          <div>🇫🇷 <strong>Kennis</strong> — Frankrijk</div>
+          <div>🇮🇹🇵🇹🇬🇷 <strong>Kuipers</strong> — IT/PT/GR</div>
+          <div>🇪🇺 <strong>GLS</strong> — Europa</div>
+          <div>🇳🇱 <strong>NE Distriservice</strong></div>
+        </div>
+      </div>
+
+      <!-- Knop — altijd zichtbaar -->
+      <button id="welcome-btn" onclick="closeWelcome()" ontouchend="closeWelcome()" style="width:100%;padding:13px;background:#1a3a2a;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:500;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation;">
+        <span id="welcome-btn-text">Aan de slag →</span>
+      </button>
+      <div style="text-align:center;margin-top:10px">
+        <label style="font-size:11px;color:#7a7870;cursor:pointer;display:inline-flex;align-items:center;gap:5px;-webkit-tap-highlight-color:transparent">
+          <input type="checkbox" id="welcome-skip" style="width:auto;margin:0"> <span id="welcome-skip-label">Niet meer tonen</span>
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="brand">Trendiy · Transport Control</div>
+    <div class="sub">Logistics Dashboard</div>
+  </div>
+  <nav class="nav">
+    <div class="nav-section" data-i18n="nav_sec_beheer">Beheer</div>
+    <div class="nav-item active" onclick="goTo('dashboard')"><span class="icon">◫</span> <span data-i18n="nav_dashboard">Dashboard</span></div>
+    <div class="nav-item" onclick="goTo('rates')"><span class="icon">⊞</span> <span data-i18n="nav_rates">Tarieven &amp; DOT</span></div>
+    <div class="nav-item" onclick="goTo('calculator')"><span class="icon">⊟</span> <span data-i18n="nav_calc">Tarief berekenen</span></div>
+    <div class="nav-item" onclick="goTo('compare')"><span class="icon">⇄</span> <span data-i18n="nav_compare">Vervoerder kiezen</span></div>
+    <div class="nav-section" data-i18n="nav_sec_controle">Controle</div>
+    <div class="nav-item" onclick="goTo('invoice')"><span class="icon">◈</span> <span data-i18n="nav_invoice">Factuur controleren</span></div>
+    <div class="nav-item" onclick="goTo('dot-formulas')"><span class="icon">∑</span> <span data-i18n="nav_dotformulas">DOT-formules</span></div>
+    <div class="nav-item" onclick="goTo('vendor-rating')"><span class="icon">&#x2605;</span> <span data-i18n="nav_vendor">Vendor rating</span></div>
+    <div class="nav-item" onclick="goTo('history')"><span class="icon">◷</span> <span data-i18n="nav_history">DOT Historie</span></div>
+    <div class="nav-item" onclick="goTo('extra-costs')"><span class="icon">&#x1F4CB;</span> <span data-i18n="nav_extracosts">Bijkomende kosten</span></div>
+    <div class="nav-item" id="nav-admin" onclick="goTo('admin')" style="display:none;border-top:1px solid rgba(255,255,255,.15);margin-top:8px"><span class="icon">&#x2699;</span> Beheer tarieven</div>
+  </nav>
+  <div class="sidebar-footer">
+    <div style="margin-bottom:10px">
+      <div style="font-size:9px;font-weight:600;color:rgba(255,255,255,.35);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">Language / Język</div>
+      <div style="display:flex;gap:4px">
+        <button onclick="setLang('nl')" id="lang-nl" style="flex:1;padding:4px 6px;border-radius:5px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.15);color:#fff;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit">🇳🇱 NL</button>
+        <button onclick="setLang('en')" id="lang-en" style="flex:1;padding:4px 6px;border-radius:5px;border:1px solid rgba(255,255,255,.1);background:transparent;color:rgba(255,255,255,.5);font-size:11px;font-weight:600;cursor:pointer;font-family:inherit">🇬🇧 EN</button>
+        <button onclick="setLang('pl')" id="lang-pl" style="flex:1;padding:4px 6px;border-radius:5px;border:1px solid rgba(255,255,255,.1);background:transparent;color:rgba(255,255,255,.5);font-size:11px;font-weight:600;cursor:pointer;font-family:inherit">🇵🇱 PL</button>
+      </div>
+    </div>
+    <div class="user-info">
+      <div class="avatar">BW</div>
+      <div>
+        <div class="user-name">Bart Wagenvoort</div>
+        <div class="user-role">Logistiek</div>
+      </div>
+    </div>
+    <div style="padding:0 18px 14px">
+      <button id="admin-login-btn" onclick="toggleAdminLogin()" style="width:100%;padding:4px;border-radius:5px;border:1px solid rgba(255,255,255,.12);background:transparent;color:rgba(255,255,255,.3);font-size:10px;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent">&#x2699; Beheerderstoegang</button>
+    </div>
+  </div>
+</aside>
+
+<!-- ══ ADMIN LOGIN MODAL ══ -->
+<div id="admin-login-modal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px">
+  <div style="background:#fff;border-radius:12px;width:100%;max-width:340px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)">
+    <div style="background:#1a3a2a;padding:16px 20px">
+      <div style="font-size:15px;font-weight:500;color:#fff">&#x2699; Beheerderstoegang</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.5);margin-top:2px">Alleen voor beheerders van de tool</div>
+    </div>
+    <div style="padding:20px">
+      <div style="margin-bottom:14px">
+        <label style="display:block;font-size:12px;font-weight:500;color:#7a7870;margin-bottom:5px">Wachtwoord</label>
+        <input type="password" id="admin-pw-input" placeholder="Voer wachtwoord in"
+          style="width:100%;padding:9px 11px;border:1px solid #e2e0d8;border-radius:7px;font-size:14px;font-family:inherit"
+          onkeydown="if(event.key==='Enter')checkAdminPw()">
+      </div>
+      <div id="admin-pw-error" style="font-size:12px;color:#8b1a1a;margin-bottom:10px;display:none">Wachtwoord onjuist. Probeer opnieuw.</div>
+      <div style="display:flex;gap:8px">
+        <button onclick="checkAdminPw()" style="flex:1;padding:9px;background:#1a3a2a;color:#fff;border:none;border-radius:7px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit">Inloggen</button>
+        <button onclick="closeAdminLogin()" style="padding:9px 14px;background:#f5f4f0;color:#1a1916;border:none;border-radius:7px;font-size:13px;cursor:pointer;font-family:inherit">Annuleren</button>
+      </div>
+      <div style="margin-top:12px;font-size:11px;color:#7a7870;text-align:center">Standaard wachtwoord: <strong>trendiy2026</strong><br>Wijzig dit na eerste gebruik</div>
+    </div>
+  </div>
+</div>
+
+<main class="main">
+
+  <div class="topbar">
+    <div>
+      <div class="topbar-title" id="page-title">Dashboard</div>
+      <div class="topbar-meta" id="page-meta" data-i18n="meta_sub">Trendiy B.V. · Nunspeet</div>
+    </div>
+    <div class="topbar-right">
+      <div class="dot-badge">
+        <div class="dot"></div>
+        <span>Diesel <span id="hdr-diesel">2,232</span> · DOT Heppner <span id="hdr-dot">16%</span></span>
+      </div>
+      <div style="display:flex;gap:3px;margin-left:8px">
+        <button onclick="setLang('nl')" id="topbar-lang-nl" style="padding:3px 6px;border-radius:4px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:10px;font-weight:600;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent">NL</button>
+        <button onclick="setLang('en')" id="topbar-lang-en" style="padding:3px 6px;border-radius:4px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:10px;font-weight:600;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent">EN</button>
+        <button onclick="setLang('pl')" id="topbar-lang-pl" style="padding:3px 6px;border-radius:4px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:10px;font-weight:600;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent">PL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="page active" id="page-dashboard">
+    <!-- Dashboard content -->
+<!-- Vendor rating strip -->
+    <div class="card mb16" style="cursor:pointer;overflow:hidden" onclick="goTo('vendor-rating')">
+      <div class="card-head">
+        <div><div class="card-title">⭐ Vendor Rating</div><div class="card-sub">Klik voor details &middot; sterren instellen op Vendor Rating pagina</div></div>
+        <span style="font-size:11px;color:var(--muted)">Q2 2026</span>
+      </div>
+      <div class="card-body" style="padding:12px 20px">
+        <div id="db-vendor-gauges" style="display:grid;grid-template-columns:repeat(4,minmax(80px,1fr));gap:12px;text-align:center">
+          <div style="color:var(--muted);font-size:12px;grid-column:1/-1;padding:8px">Nog geen beoordelingen &mdash; ga naar Vendor Rating om te starten</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert alert-amber mb20">
+      <span>⚠</span>
+      <div data-i18n="alert_dot">Alle DOT-formules zijn officieel ingesteld. <strong>Heppner NL/BE</strong>: staffel oliecentrale.nl. <strong>Heppner Spanje</strong>: eigen floater — pas het % handmatig aan. <strong>Ploeger</strong>: Platts High (20%). <strong>Kennis</strong>: €0,8955 basis. <strong>Kuipers</strong>: €0,873 basis.</div>
+    </div>
+    <div class="grid4 mb20">
+      <div class="metric-card">
+        <div class="metric-label" data-i18n="ml_diesel">Diesel (TLN wk 14)</div>
+        <div class="metric-value" id="db-diesel">2,232</div>
+        <div class="metric-delta delta-up" data-i18n="md_diesel_unit">€/liter excl. BTW</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label" data-i18n="ml_dot_hep">DOT Heppner NL / Spanje</div>
+        <div class="metric-value" id="db-dot-hep" style="font-size:20px">16% <span style="font-size:13px;color:#BA7517">/ ES: <span id="db-dot-hep-es">19%</span></span></div>
+        <div class="metric-delta delta-neu" data-i18n="md_dot_hep">NL: oliecentrale · ES: eigen floater</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label" data-i18n="ml_carriers">Actieve vervoerders</div>
+        <div class="metric-value">6</div>
+        <div class="metric-delta delta-neu" data-i18n="md_valid">Geldig t/m 31-12-2026</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label" data-i18n="ml_updated">Laatste update</div>
+        <div class="metric-value" style="font-size:18px" id="db-updated">—</div>
+        <div class="metric-delta delta-neu" data-i18n="md_recalc">DOT herberekend</div>
+      </div>
+    </div>
+
+    <div class="dot-panel mb20">
+      <div class="dot-header">
+        <div class="label">LIVE DOT PER VERVOERDER — TLN DIESELPRIJS</div>
+        <div class="price">€<span id="live-diesel-val">2,232</span>/ltr</div>
+      </div>
+      <div class="dot-grid">
+        <div class="dot-item">
+          <div class="carrier" data-i18n="dot_hep_nl">Heppner NL/BE</div>
+          <div class="pct" id="dot-hep">16%</div>
+          <div class="updated" data-i18n="dot_hep_nl_src">Staffel oliecentrale.nl · 15e v/d mnd</div>
+        </div>
+        <div class="dot-item" style="border:1.5px solid #BA7517;position:relative;background:var(--amber-light)">
+          <div style="position:absolute;top:5px;right:7px;font-size:9px;background:#BA7517;color:#fff;padding:1px 6px;border-radius:8px;font-weight:600">EIGEN FLOATER</div>
+          <div class="carrier" style="color:var(--amber)">Heppner Spanje</div>
+          <div style="display:flex;align-items:center;gap:6px;margin:3px 0">
+            <input type="number" id="hep-es-input" value="19" min="0" max="50" step="0.1"
+              style="width:58px;padding:2px 6px;border:1px solid #BA7517;border-radius:6px;font-size:18px;font-weight:300;font-family:monospace;background:#fff;color:var(--amber)"
+              oninput="updateHepES(this.value)">
+            <span style="font-size:18px;font-weight:300;color:var(--amber)">%</span>
+          </div>
+          <div class="updated" style="color:var(--amber)">Eigen floater · wekelijks · pas aan per factuur</div>
+        </div>
+        <div class="dot-item">
+          <div class="carrier" data-i18n="dot_plo">Ploeger NL/BE</div>
+          <div class="pct" id="dot-plo">47,7%</div>
+          <div class="updated" data-i18n="dot_plo_src">Platts High · 20% kostprijs · 1e mnd</div>
+        </div>
+        <div class="dot-item">
+          <div class="carrier" data-i18n="dot_ken">Kennis FR</div>
+          <div class="pct" id="dot-ken">58,0%</div>
+          <div class="updated" data-i18n="dot_ken_src">€0,8955 basis · mnd gewogen gem.</div>
+        </div>
+        <div class="dot-item">
+          <div class="carrier" data-i18n="dot_kui">Kuipers IT/PT/GR</div>
+          <div class="pct" id="dot-kui">30,9%</div>
+          <div class="updated" data-i18n="dot_kui_src">€0,873 basis · 1e v/d maand</div>
+        </div>
+        <div class="dot-item">
+          <div class="carrier">GLS</div>
+          <div class="pct">Var.</div>
+          <div class="updated" data-i18n="dot_gls_src">Energietoeslag · zie gls.nl</div>
+        </div>
+      </div>
+      <div class="dot-slider-row">
+        <label id="dot-slider-label">Dieselprijs (TLN):</label>
+        <input type="range" id="diesel-slider" min="1.00" max="3.50" step="0.001" value="2.232" oninput="updateDOT(this.value)">
+        <span class="dot-slider-val">€<span id="slider-val">2,232</span></span>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="card-head"><div><div class="card-title" data-i18n="ct_overview">Vervoerders overzicht</div><div class="card-sub" data-i18n="cs_overview_sub">Tariefbereik 2026 (excl. BTW)</div></div></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th data-i18n="th_carrier">Vervoerder</th><th data-i18n="th_dest">Bestemming</th><th data-i18n="th_unit">Eenheid</th><th>Min</th><th>Max</th><th data-i18n="th_status">Status</th></tr></thead>
+            <tbody>
+              <tr><td class="font-medium">Ploeger</td><td>NL / BE</td><td>LDM</td><td>€59</td><td>€537</td><td><span class="badge badge-green">Actief</span></td></tr>
+              <tr><td class="font-medium">Heppner</td><td>Spanje A–G</td><td>LDM</td><td>€179</td><td>€2.819</td><td><span class="badge badge-green">Actief</span></td></tr>
+              <tr><td class="font-medium">Kennis</td><td>Frankrijk</td><td>LDM</td><td>€190</td><td>€1.265</td><td><span class="badge badge-green">Actief</span></td></tr>
+              <tr><td class="font-medium">Kuipers</td><td>IT / PT / GR</td><td>LDM</td><td>€238</td><td>€4.793</td><td><span class="badge badge-green">Actief</span></td></tr>
+              <tr><td class="font-medium">GLS Parcel</td><td>Europa</td><td>Pakket</td><td>€3,71</td><td>€111,89</td><td><span class="badge badge-green">Actief</span></td></tr>
+              <tr><td class="font-medium">NE Distriservice</td><td>NL / BE</td><td>Collo</td><td>€2,41</td><td>€3,57</td><td><span class="badge badge-green">Actief</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-title" data-i18n="ct_quickstart">Snelstart</div></div>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:8px;">
+          <button class="btn w100" onclick="goTo('calculator')" data-i18n="btn_calc">⊟ &nbsp;Tarief berekenen voor een zending</button>
+          <button class="btn w100" onclick="goTo('compare')" data-i18n="btn_compare">⇄ &nbsp;Vergelijk vervoerders voor een route</button>
+          <button class="btn w100" onclick="goTo('invoice')" data-i18n="btn_invoice">◈ &nbsp;Controleer een factuur handmatig</button>
+          <button class="btn w100" onclick="goTo('rates')" data-i18n="btn_rates">⊞ &nbsp;Bekijk alle tarieven per vervoerder</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TARIEVEN -->
+  <div class="page" id="page-rates">
+    <div class="section-head mb20">
+      <div><div class="section-title" data-i18n="sec_rates">Tarieven &amp; DOT</div><div class="section-sub" data-i18n="sec_rates_sub">Alle actuele tarieven — excl. BTW · Geldig t/m 31-12-2026</div></div>
+      <select id="rates-carrier" onchange="showRates()" style="width:auto;">
+        <option value="heppner">Heppner — Spanje</option>
+        <option value="ploeger">Ploeger — NL + BE</option>
+        <option value="kennis">Kennis — Frankrijk</option>
+        <option value="kuipers">Kuipers — IT/PT/GR</option>
+        <option value="gls">GLS — Parcel + Freight</option>
+        <option value="ne">NE Distriservice</option>
+      </select>
+    </div>
+    <div id="rates-content"></div>
+  </div>
+
+  <!-- CALCULATOR -->
+  <div class="page" id="page-calculator">
+    <div class="section-head mb20">
+      <div><div class="section-title" data-i18n="sec_calc">Tarief berekenen</div><div class="section-sub" data-i18n="sec_calc_sub">Bereken transportkosten voor een specifieke zending</div></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-head"><div class="card-title" data-i18n="ct_shipment">Zendinggegevens</div></div>
+        <div class="card-body">
+          <div class="form-group"><label data-i18n="lbl_carrier">Vervoerder</label>
+            <select id="calc-carrier" onchange="calcUpdateDiesel()">
+              <option value="heppner">Heppner — Spanje</option>
+              <option value="ploeger_nl">Ploeger — Nederland</option>
+              <option value="ploeger_be">Ploeger — België</option>
+              <option value="kennis_60">Kennis — Frankrijk Depot 60</option>
+              <option value="kennis_76">Kennis — Frankrijk Depot 76</option>
+              <option value="kuipers_it">Kuipers — Italië (IT-29015)</option>
+              <option value="kuipers_pt">Kuipers — Portugal</option>
+              <option value="kuipers_gr">Kuipers — Griekenland</option>
+            </select>
+          </div>
+          <div id="zone-row" class="form-group hidden">
+            <label>Zone (Heppner Spanje)</label>
+            <select id="calc-zone" onchange="calcUpdate()">
+              <option value="0">Zone A — 01, 08, 17, 20, 48</option>
+              <option value="1">Zone B — 25, 26, 31, 43</option>
+              <option value="2">Zone C — 09, 12, 19, 22, 28, 39, 42, 46, 50</option>
+              <option value="3">Zone D — 05, 16, 34, 40, 45, 47, 49</option>
+              <option value="4">Zone E — 02, 03, 13, 24, 30, 33, 37, 44</option>
+              <option value="5">Zone F — 04, 10, 14, 15, 23, 27, 32, 36</option>
+              <option value="6">Zone G — 06, 11, 18, 21, 29, 41</option>
+            </select>
+          </div>
+          <div class="form-group"><label data-i18n="lbl_ldm">Laadmeters (LDM)</label><input type="number" id="calc-ldm" value="2" min="0.4" max="13.6" step="0.1" oninput="calcUpdate()"></div>
+          <div class="form-group"><label data-i18n="lbl_weight">Gewicht (kg)</label><input type="number" id="calc-kg" value="1000" min="1" step="50" oninput="calcUpdate()"></div>
+          <div class="form-group"><label data-i18n="lbl_klep">Kleppenservice (Kennis)</label>
+            <select id="calc-klep" onchange="calcUpdate()"><option value="0">Nee</option><option value="1">Ja (+10%, min €50, max €185)</option></select>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="calc-result" id="calc-result-box">
+          <div class="total-label">TOTAALPRIJS (EXCL. BTW)</div>
+          <div class="total-val" id="calc-total">—</div>
+          <div class="calc-breakdown" id="calc-breakdown"></div>
+        </div>
+        <div class="card mt12">
+          <div class="card-head"><div class="card-title" data-i18n="ct_surcharge">Toeslag instellingen</div></div>
+          <div class="card-body">
+            <div class="form-group">
+              <label data-i18n="lbl_diesel_date">Dieselprijs op laaddatum (€/liter excl. BTW)</label>
+              <div class="flex gap8 items-center" style="gap:8px">
+                <input type="number" id="calc-diesel-date" value="2.232" step="0.001" min="0.5" max="4.0"
+                  style="width:90px;flex-shrink:0" oninput="calcUpdateDiesel()">
+                <div style="flex:1;background:var(--surface2);border-radius:6px;padding:5px 10px;font-size:12px;color:var(--muted)">
+                  DOT: <strong id="calc-dot-auto" style="color:var(--text)">30,9%</strong>
+                  <span id="calc-dot-carrier-name" style="margin-left:4px"></span>
+                </div>
+              </div>
+              <div style="font-size:11px;color:var(--muted);margin-top:4px">
+                Gebruik <a onclick="document.getElementById('calc-diesel-date').value=currentDiesel.toFixed(3);calcUpdateDiesel()" style="color:var(--accent2);cursor:pointer;text-decoration:underline">actuele prijs (€<span id="calc-diesel-link-val">2,232</span>/ltr)</a>
+                of kijk in DOT Historie voor de weekprijs op de laaddatum.
+              </div>
+            </div>
+            <div class="form-group" style="display:none">
+              <input type="hidden" id="calc-dot" value="0.309">
+            </div>
+            <div class="form-group"><label data-i18n="lbl_timedel">Tijdslevering toeslag (€)</label><input type="number" id="calc-time" value="0" min="0" step="1" oninput="calcUpdate()"></div>
+            <div class="form-group"><label>Fix-toeslag Kuipers (€58 per zending)</label>
+              <select id="calc-fix" onchange="calcUpdate()"><option value="0">Niet van toepassing</option><option value="58">Ja — €58 toevoegen</option></select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VERGELIJK -->
+  <div class="page" id="page-compare">
+    <div class="section-head mb20">
+      <div><div class="section-title" data-i18n="sec_compare">Vervoerder kiezen</div><div class="section-sub" data-i18n="sec_compare_sub">Vergelijk alle vervoerders op basis van jouw zendinggegevens</div></div>
+    </div>
+    <div class="card mb20">
+      <div class="card-head"><div class="card-title" data-i18n="ct_shipment_enter">Zendinggegevens invoeren</div></div>
+      <div class="card-body">
+        <div class="grid4">
+          <div class="form-group" style="margin:0"><label data-i18n="lbl_dest">Bestemming</label>
+            <select id="cmp-dest" onchange="compareAll()">
+              <option value="nl">Nederland</option><option value="be">België</option>
+              <option value="es">Spanje</option><option value="fr">Frankrijk</option>
+              <option value="it">Italië</option><option value="pt">Portugal</option>
+              <option value="gr">Griekenland</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin:0"><label data-i18n="lbl_ldm">Laadmeters (LDM)</label><input type="number" id="cmp-ldm" value="2" min="0.4" max="13.6" step="0.1" oninput="compareAll()"></div>
+          <div class="form-group" style="margin:0"><label data-i18n="lbl_weight">Gewicht (kg)</label><input type="number" id="cmp-kg" value="1000" min="1" step="50" oninput="compareAll()"></div>
+          <div class="form-group" style="margin:0">
+            <label data-i18n="lbl_diesel_date_short">Dieselprijs op laaddatum (€/ltr)</label>
+            <div class="flex gap8 items-center" style="gap:8px">
+              <input type="number" id="cmp-diesel-date" value="2.232" step="0.001" min="0.5" max="4.0"
+                style="width:90px;flex-shrink:0" oninput="compareAll()">
+              <input type="hidden" id="cmp-dot" value="0.309">
+              <span class="text-mono" id="cmp-dot-val" style="font-size:12px;color:var(--muted)">→ DOT per vervoerder</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title" data-i18n="ct_results">Vergelijking resultaten</div><div class="card-sub" data-i18n="cs_results_sub">Groen = laagste prijs voor deze route</div></div>
+      <div class="table-wrap">
+        <table id="cmp-table">
+          <thead><tr><th>#</th><th data-i18n="th_carrier">Vervoerder</th><th data-i18n="th_service">Dienst</th><th data-i18n="th_base">Basisprijs</th><th>DOT</th><th data-i18n="th_total">Totaal</th><th data-i18n="th_transit">Levertijd</th><th data-i18n="th_suitable">Geschikt</th></tr></thead>
+          <tbody id="cmp-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- FACTUUR -->
+  <div class="page" id="page-invoice">
+    <div class="section-head mb20">
+      <div>
+        <div class="section-title" data-i18n="sec_invoice">Factuur controleren</div>
+        <div class="section-sub" data-i18n="sec_invoice_sub">Upload een PDF of vul bedragen handmatig in</div>
+      </div>
+      <!-- API key status indicator -->
+      <div id="inv-api-status" style="font-size:11px;padding:4px 10px;border-radius:12px;background:var(--green-light);color:var(--green-text)">
+        &#x2713; PDF herkenning ingebouwd &mdash; geen API nodig
+      </div>
+    </div>
+
+    <!-- API Key panel (collapsed by default) -->
+    <div id="inv-api-panel" style="display:none;margin-bottom:16px">
+      <div class="card" style="border-color:#f5c87a">
+        <div class="card-head" style="background:var(--amber-light)">
+          <div class="card-title" style="color:var(--amber)">&#x2699; Anthropic API-sleutel</div>
+          <button onclick="toggleApiKeyPanel()" style="background:none;border:none;cursor:pointer;color:var(--muted);font-size:16px">&#x00D7;</button>
+        </div>
+        <div class="card-body">
+          <div style="font-size:13px;color:var(--muted);margin-bottom:10px;line-height:1.7">
+            Vereist voor automatische PDF-herkenning. Eenmalig instellen op
+            <a href="https://console.anthropic.com" target="_blank" style="color:var(--accent2)">console.anthropic.com</a>
+            (gratis account, &#x00B1;&#x20AC;0,03 per factuur).
+          </div>
+          <div style="display:flex;gap:8px">
+            <input type="password" id="inv-api-key-input" placeholder="sk-ant-api03-..."
+              style="flex:1;padding:8px 11px;border:1px solid var(--border);border-radius:7px;font-family:monospace;font-size:12px"
+              oninput="checkInvApiKey()">
+            <button onclick="saveInvApiKey()" class="btn btn-primary">Opslaan</button>
+            <button onclick="clearInvApiKey()" class="btn" style="color:var(--red)">Wissen</button>
+          </div>
+          <div id="inv-api-key-msg" style="font-size:12px;margin-top:6px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="inv-tabs" id="inv-tabs">
+      <div class="inv-tab active" id="tab-pdf" onclick="invSwitchTab('pdf')">&#x1F4C4; PDF uploaden</div>
+      <div class="inv-tab" id="tab-manual" onclick="invSwitchTab('manual')">&#x270F; Handmatig invoeren</div>
+    </div>
+
+    <!-- PDF TAB -->
+    <div id="inv-tab-pdf">
+      <div class="grid2 mb12">
+        <div>
+          <!-- Drop zone -->
+          <div id="inv-drop-zone"
+            style="border:2px dashed var(--border);border-radius:10px;padding:32px 20px;text-align:center;cursor:pointer;background:var(--surface);transition:all .2s;position:relative"
+            ondragover="event.preventDefault();invDropZoneActive(true)"
+            ondragleave="invDropZoneActive(false)"
+            ondrop="invHandleDrop(event)">
+            <input type="file" id="inv-file-input" accept=".pdf"
+              style="position:absolute;top:0;left:0;right:0;bottom:0;opacity:0;cursor:pointer;width:100%;height:100%"
+              onchange="invHandleFile(this.files[0])">
+            <div style="font-size:36px;margin-bottom:8px">&#x1F4C4;</div>
+            <div style="font-size:14px;font-weight:500;color:var(--text)" id="inv-drop-title">Sleep PDF-factuur hier naartoe</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px">Ploeger &middot; Heppner &middot; Kennis &middot; Kuipers &middot; automatisch herkend</div>
+          </div>
+
+          <!-- Progress -->
+          <div id="inv-progress" style="display:none;margin-top:10px">
+            <div style="height:3px;background:var(--border);border-radius:2px;overflow:hidden">
+              <div id="inv-progress-bar" style="height:100%;background:var(--accent2);width:0%;transition:width .3s;border-radius:2px"></div>
+            </div>
+            <div id="inv-progress-text" style="font-size:12px;color:var(--muted);margin-top:5px;text-align:center"></div>
+          </div>
+
+          <!-- Extracted fields -->
+          <div id="inv-extracted" style="display:none;margin-top:12px">
+            <div class="card">
+              <div class="card-head" style="display:flex;justify-content:space-between;align-items:center">
+                <div class="card-title">Uitgelezen gegevens</div>
+                <span id="inv-carrier-badge" class="badge badge-green"></span>
+              </div>
+              <div id="inv-extracted-body"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Result panel -->
+        <div>
+          <div class="card" id="inv-result-card-pdf">
+            <div class="card-head"><div class="card-title">Verificatieresultaat</div></div>
+            <div class="card-body" id="inv-result-pdf" style="color:var(--muted);font-size:13px">
+              Upload een factuur om te starten.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Debug ruwe tekst -->
+      <div id="inv-raw-debug" style="display:none;margin-top:10px">
+        <div class="card">
+          <div class="card-head" style="display:flex;justify-content:space-between;align-items:center">
+            <div class="card-title" style="color:var(--muted)">&#x1F50D; Uitgelezen tekst (debug)</div>
+            <button onclick="document.getElementById('inv-raw-debug').style.display='none'" style="background:none;border:none;cursor:pointer;font-size:16px;color:var(--muted)">&#x00D7;</button>
+          </div>
+          <div class="card-body" style="padding:10px 14px">
+            <pre id="inv-raw-text" style="font-size:10px;white-space:pre-wrap;word-break:break-all;color:var(--muted);max-height:300px;overflow-y:auto;margin:0"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full breakdown -->
+      <div id="inv-breakdown" style="display:none">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Volledige factuuranalyse</div>
+            <div class="card-sub" id="inv-breakdown-meta"></div>
+          </div>
+          <div id="inv-breakdown-body"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HANDMATIG TAB -->
+    <div id="inv-tab-manual" style="display:none">
+      <div class="grid2">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title" data-i18n="ct_invoice_enter">Factuurgegevens invoeren</div>
+            <div class="card-sub" data-i18n="cs_invoice_sub">Vul bedragen over van de factuur</div>
+          </div>
+          <div class="card-body">
+            <div class="form-group">
+              <label data-i18n="lbl_carrier">Vervoerder</label>
+              <select id="inv-carrier" onchange="invUpdate();invCarrierChanged()">
+                <option value="heppner">Heppner &mdash; Spanje</option>
+                <option value="ploeger_nl">Ploeger &mdash; Nederland</option>
+                <option value="ploeger_be">Ploeger &mdash; Belgi&euml;</option>
+                <option value="kennis_60">Kennis &mdash; Depot 60 (noord/centraal FR)</option>
+                <option value="kennis_76">Kennis &mdash; Depot 76 (zuid/kust FR)</option>
+                <option value="kuipers_it">Kuipers &mdash; Itali&euml; IT-29015</option>
+                <option value="kuipers_pt">Kuipers &mdash; Portugal</option>
+                <option value="kuipers_gr">Kuipers &mdash; Griekenland</option>
+              </select>
+            </div>
+            <div id="inv-zone-row" class="form-group hidden">
+              <label>Zone (Heppner Spanje) &mdash; eerste 2 cijfers postcode</label>
+              <select id="inv-zone" onchange="invUpdate()">
+                <option value="0">Zone A &mdash; 01, 08, 17, 20, 48</option>
+                <option value="1">Zone B &mdash; 25, 26, 31, 43</option>
+                <option value="2">Zone C &mdash; 09, 12, 19, 22, 28, 39, 42, 46, 50</option>
+                <option value="3">Zone D &mdash; 05, 16, 34, 40, 45, 47, 49</option>
+                <option value="4">Zone E &mdash; 02, 03, 13, 24, 30, 33, 37, 44</option>
+                <option value="5">Zone F &mdash; 04, 10, 14, 15, 23, 27, 32, 36</option>
+                <option value="6">Zone G &mdash; 06, 11, 18, 21, 29, 41</option>
+              </select>
+            </div>
+            <div class="form-group"><label data-i18n="lbl_ldm_inv">Laadmeters (LDM) op factuur</label><input type="number" id="inv-ldm" value="" step="0.1" oninput="invUpdate()" placeholder="bijv. 3.0"></div>
+            <div class="form-group"><label data-i18n="lbl_transport">Transportkosten (netto vracht) op factuur (&euro;)</label><input type="number" id="inv-transport" value="" step="0.01" oninput="invUpdate()" placeholder="bijv. 968.00"></div>
+            <div class="form-group" style="display:flex;gap:8px;align-items:flex-end">
+              <div style="flex:1"><label data-i18n="lbl_dot_pct">DOT-percentage op factuur (%)</label><input type="number" id="inv-dot-pct-manual" value="" step="0.1" min="0" max="100" oninput="invUpdateDotManual()" placeholder="bijv. 26.8"></div>
+              <div style="flex:1"><label data-i18n="lbl_dot_eur">DOT-bedrag op factuur (&euro;)</label><input type="number" id="inv-dot-eur" value="" step="0.01" oninput="invUpdate()" placeholder="bijv. 259.42"></div>
+            </div>
+            <div class="form-group"><label data-i18n="lbl_colli">Aantal colli op factuur</label><input type="number" id="inv-colli" value="" step="1" min="1" oninput="invUpdate()" placeholder="bijv. 6"></div>
+            <div class="form-group"><label data-i18n="lbl_tijdslev">Tijdslevering op factuur (&euro;)</label><input type="number" id="inv-tijdslev" value="0" step="0.01" oninput="invUpdate()" placeholder="0 indien n.v.t."></div>
+            <div class="form-group"><label data-i18n="lbl_wacht">Wachturen op factuur (&euro;)</label><input type="number" id="inv-wachturen" value="0" step="0.01" oninput="invUpdate()" placeholder="0 indien n.v.t."></div>
+            <div class="form-group"><label data-i18n="lbl_extra_adres">Extra Adres / uitleverkosten (&euro;)</label><input type="number" id="inv-extra-adres" value="0" step="0.01" oninput="invUpdate()" placeholder="0 indien n.v.t."></div>
+            <div class="form-group"><label data-i18n="lbl_co2">CO2-belasting (&euro;)</label><input type="number" id="inv-co2" value="0" step="0.01" oninput="invUpdate()" placeholder="0 indien n.v.t."></div>
+            <div class="form-group"><label data-i18n="lbl_overige">Overige toeslagen (&euro;)</label><input type="number" id="inv-extra" value="0" step="0.01" oninput="invUpdate()"></div>
+            <div id="inv-dot-hint" style="background:var(--surface2);border-radius:6px;padding:8px 12px;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.6"></div>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <div class="card-head"><div class="card-title" data-i18n="ct_verify">Verificatieresultaat</div></div>
+            <div class="card-body" id="inv-result-body"><div class="text-muted" style="font-size:13px">Vul de factuurgegevens in om te controleren.</div></div>
+          </div>
+          <div class="card mt12">
+            <div class="card-head"><div class="card-title" id="readhelp-title" data-i18n="readhelp_title">Afleeshulp per vervoerder</div></div>
+            <div class="card-body" style="display:flex;flex-direction:column;gap:9px;font-size:12px;color:var(--muted)">
+              <div><strong style="color:var(--text)">Kennis</strong> &mdash; <span id="readhelp-kennis">Netto bedrag per zending = Transportkosten. Percentage v&oacute;&oacute;r "Dieseltoeslag netto bedrag" = DOT%.</span></div>
+              <div><strong style="color:var(--text)">Heppner</strong> &mdash; <span id="readhelp-heppner">"Transportkosten vlgs. offerte" = Transport. Percentage na "Brandstoftoeslag" = DOT%.</span></div>
+              <div><strong style="color:var(--text)">Kuipers</strong> &mdash; <span id="readhelp-kuipers">Eerste bedrag per zendingsregel = Transport. "Dieseltoeslag X %" = DOT%.</span></div>
+              <div><strong style="color:var(--text)">Ploeger</strong> &mdash; <span id="readhelp-ploeger">Vrachttarief = Transport. DOT-clausule % = DOT%. Basis = Platts High.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ VENDOR RATING ══ -->
+  <div class="page" id="page-vendor-rating">
+    <div class="section-head mb20">
+      <div>
+        <div class="section-title">Vendor Rating</div>
+        <div class="section-sub">Prestatiebeoordeling per vervoerder &middot; automatisch + handmatig per kwartaal</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <select id="vr-quarter" onchange="renderVendorRating()" style="padding:5px 10px;font-size:12px;border:1px solid var(--border);border-radius:6px">
+          <option value="2026-Q1">Q1 2026</option>
+          <option value="2026-Q2" selected>Q2 2026</option>
+          <option value="2026-Q3">Q3 2026</option>
+          <option value="2026-Q4">Q4 2026</option>
+        </select>
+        <button class="btn btn-sm" onclick="vrExport()">&#x21E9; Export</button>
+      </div>
+    </div>
+
+    <!-- Gauge tellers dashboard -->
+    <div id="vr-gauges" class="grid4 mb20"></div>
+
+    <!-- Detail per vervoerder -->
+    <div id="vr-detail-cards"></div>
+  </div>
+
+  <!-- ══ BIJKOMENDE KOSTEN LOG ══ -->
+  <div class="page" id="page-extra-costs">
+    <div class="section-head mb20">
+      <div>
+        <div class="section-title" data-i18n="nav_extracosts">Bijkomende kosten</div>
+        <div class="section-sub">Automatisch bijgehouden per factuur &middot; navraagposten en niet-tariefkaart kosten</div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-sm" onclick="extraCostsExport()">&#x21E9; Exporteer CSV</button>
+        <button class="btn btn-sm" onclick="extraCostsClear()" style="color:var(--red)">&#x1F5D1; Wis alles</button>
+      </div>
+    </div>
+
+    <!-- Samenvatting per vervoerder -->
+    <div class="grid4 mb20" id="extra-costs-summary"></div>
+
+    <!-- Filters -->
+    <div class="card mb12">
+      <div class="card-body" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        <div style="display:flex;gap:6px;align-items:center;font-size:13px">
+          <label style="margin:0;font-size:12px;color:var(--muted)">Vervoerder</label>
+          <select id="ec-filter-carrier" onchange="renderExtraCosts()" style="padding:5px 8px;font-size:12px">
+            <option value="">Alle</option>
+            <option value="heppner">Heppner</option>
+            <option value="kennis">Kennis</option>
+            <option value="kuipers">Kuipers</option>
+            <option value="ploeger">Ploeger</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;font-size:13px">
+          <label style="margin:0;font-size:12px;color:var(--muted)">Type</label>
+          <select id="ec-filter-type" onchange="renderExtraCosts()" style="padding:5px 8px;font-size:12px">
+            <option value="">Alle</option>
+            <option value="tijdslevering">Tijdslevering</option>
+            <option value="wachturen">Wachturen</option>
+            <option value="extra_adres">Extra Adres</option>
+            <option value="co2">CO2-belasting</option>
+            <option value="uitleverkosten">Uitleverkosten</option>
+            <option value="afwijking">Tariefafwijking</option>
+            <option value="overig">Overig</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <button id="ec-view-list" onclick="ecSetView('list')" class="btn btn-sm btn-primary" style="font-size:11px;padding:4px 10px">&#x2630; Lijst</button>
+          <button id="ec-view-address" onclick="ecSetView('address')" class="btn btn-sm" style="font-size:11px;padding:4px 10px">&#x1F4CD; Per adres</button>
+        </div>
+        <div style="margin-left:auto;font-size:12px;color:var(--muted)">
+          <span id="ec-count">0</span> posten &middot; totaal <strong id="ec-total">&euro;0,00</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Log tabel -->
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Datum</th>
+              <th>Factuur nr</th>
+              <th>Vervoerder</th>
+              <th>Bestemming</th>
+              <th>Type kost</th>
+              <th>Omschrijving</th>
+              <th style="text-align:right">Bedrag</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="extra-costs-table">
+            <tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px">Nog geen bijkomende kosten geregistreerd. Upload een factuur via &ldquo;Factuur controleren&rdquo; om automatisch te beginnen.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Per afleveradres -->
+    <div class="card mt20" id="ec-by-address" style="display:none">
+      <div class="card-head">
+        <div class="card-title">Per afleveradres</div>
+        <div class="card-sub">Bijkomende kosten gegroepeerd per bestemming</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Afleveradres</th>
+              <th>Vervoerder</th>
+              <th>Facturen</th>
+              <th>Tijdslev.</th>
+              <th>Wachturen</th>
+              <th>Extra Adres</th>
+              <th>Overig</th>
+              <th style="text-align:right">Totaal</th>
+              <th>Open</th>
+            </tr>
+          </thead>
+          <tbody id="ec-address-table">
+            <tr><td colspan="9" style="text-align:center;color:var(--muted);padding:20px">Nog geen data</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Inzichten -->
+    <div class="card mt20" id="ec-insights" style="display:none">
+      <div class="card-head"><div class="card-title">Inzichten</div><div class="card-sub">Op basis van geregistreerde posten</div></div>
+      <div class="card-body" id="ec-insights-body" style="font-size:13px;color:var(--muted);line-height:1.8"></div>
+    </div>
+  </div>
+
+  <!-- ══ TARIEFBEHEER (ADMIN) ══ -->
+  <div class="page" id="page-admin">
+    <div class="section-head mb20">
+      <div>
+        <div class="section-title">&#x2699; Tariefbeheer</div>
+        <div class="section-sub">Alleen zichtbaar voor beheerders · Upload Excel-tariefkaarten per vervoerder</div>
+      </div>
+      <button onclick="adminLogout()" class="btn btn-sm" style="color:var(--red)">Uitloggen</button>
+    </div>
+
+    <!-- Upload sectie -->
+    <div class="card mb20">
+      <div class="card-head">
+        <div class="card-title">Excel-tariefkaart uploaden</div>
+        <div class="card-sub">Selecteer vervoerder en upload het bijbehorende Excel-bestand</div>
+      </div>
+      <div class="card-body">
+        <div class="grid2">
+          <div>
+            <div class="form-group">
+              <label>Vervoerder</label>
+              <select id="admin-carrier-select" onchange="adminCarrierChanged()">
+                <option value="">-- Selecteer vervoerder --</option>
+                <option value="heppner">Heppner — Spanje (zones A-G)</option>
+                <option value="ploeger">Ploeger — Nederland &amp; België</option>
+                <option value="kennis">Kennis — Frankrijk (Depot 60 &amp; 76)</option>
+                <option value="kuipers">Kuipers — Italië / Portugal / Griekenland</option>
+                <option value="gls_parcel">GLS — Parcel (pakket)</option>
+                <option value="gls_freight">GLS — Freight (pallet)</option>
+                <option value="ne">NE Distriservice — B2C</option>
+              </select>
+            </div>
+            <div class="form-group" id="admin-sheet-row" style="display:none">
+              <label>Tabblad in Excel (optioneel)</label>
+              <input type="text" id="admin-sheet-name" placeholder="bijv. Tarieven 2026">
+            </div>
+            <div class="form-group">
+              <label>Excel-bestand (.xlsx)</label>
+              <div style="border:2px dashed var(--border);border-radius:8px;padding:20px;text-align:center;cursor:pointer;background:var(--surface)" id="admin-drop-zone"
+                ondragover="event.preventDefault();this.style.borderColor='var(--accent2)'"
+                ondragleave="this.style.borderColor='var(--border)'"
+                ondrop="handleAdminDrop(event)">
+                <input type="file" accept=".xlsx,.xls,.csv" id="admin-file-input" onchange="handleAdminFile(this.files[0])" style="position:absolute;opacity:0;pointer-events:none">
+                <div style="font-size:24px;margin-bottom:6px">📊</div>
+                <div style="font-size:13px;font-weight:500;color:var(--text)">Sleep Excel hier of <span style="color:var(--accent2);cursor:pointer" onclick="document.getElementById('admin-file-input').click()">kies bestand</span></div>
+                <div style="font-size:11px;color:var(--muted);margin-top:3px">.xlsx · .xls · .csv</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div id="admin-instructions" style="background:var(--surface2);border-radius:8px;padding:14px;font-size:12px;color:var(--muted);line-height:1.7">
+              <strong style="color:var(--text);display:block;margin-bottom:8px">Verwacht Excel-formaat</strong>
+              <div id="admin-format-text">Selecteer eerst een vervoerder om de vereiste opmaak te zien.</div>
+            </div>
+            <div id="admin-preview" style="display:none;margin-top:12px">
+              <div class="card">
+                <div class="card-head"><div class="card-title">Preview uitgelezen data</div></div>
+                <div class="card-body" id="admin-preview-body" style="font-size:12px;max-height:200px;overflow-y:auto"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="admin-status" style="display:none;margin-top:12px;padding:10px 14px;border-radius:7px;font-size:13px"></div>
+        <div style="display:flex;gap:8px;margin-top:14px">
+          <button id="admin-apply-btn" onclick="adminApplyRates()" class="btn btn-primary" style="display:none">&#x2713; Tarieven toepassen</button>
+          <button id="admin-export-btn" onclick="adminExportRates()" class="btn" style="display:none">&#x21E9; Huidige tarieven exporteren als JSON</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Huidig wachtwoord wijzigen -->
+    <div class="card mb20">
+      <div class="card-head"><div class="card-title">Wachtwoord wijzigen</div></div>
+      <div class="card-body">
+        <div style="display:flex;gap:8px;max-width:400px">
+          <input type="password" id="admin-new-pw" placeholder="Nieuw wachtwoord" style="flex:1;padding:8px 11px;border:1px solid var(--border);border-radius:7px;font-size:13px;font-family:inherit">
+          <button onclick="adminChangePw()" class="btn btn-primary">Opslaan</button>
+        </div>
+        <div id="admin-pw-msg" style="font-size:12px;margin-top:6px;color:var(--green)"></div>
+      </div>
+    </div>
+
+    <!-- Overzicht huidige tarieven -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Huidige tariefstatus</div>
+        <div class="card-sub">Versie-informatie per vervoerder</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Vervoerder</th><th>Geldig van</th><th>Geldig t/m</th><th>Rijen</th><th>Laatste import</th></tr></thead>
+          <tbody id="admin-rate-status">
+            <tr><td>Heppner</td><td>01-01-2026</td><td>31-12-2026</td><td>33</td><td>—</td></tr>
+            <tr><td>Ploeger NL</td><td>01-01-2026</td><td>31-12-2026</td><td>24</td><td>—</td></tr>
+            <tr><td>Ploeger BE</td><td>01-01-2026</td><td>31-12-2026</td><td>24</td><td>—</td></tr>
+            <tr><td>Kennis</td><td>01-01-2026</td><td>31-12-2026</td><td>24</td><td>—</td></tr>
+            <tr><td>Kuipers</td><td>01-01-2026</td><td>31-12-2026</td><td>18</td><td>—</td></tr>
+            <tr><td>GLS Parcel</td><td>01-01-2026</td><td>31-12-2026</td><td>15</td><td>—</td></tr>
+            <tr><td>NE Distriservice</td><td>01-01-2026</td><td>31-12-2026</td><td>8</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOT HISTORIE -->
+  <div class="page" id="page-history">
+    <div class="section-head mb20">
+      <div><div class="section-title" data-i18n="sec_history">DOT Historie</div><div class="section-sub" data-i18n="sec_history_sub">Log van alle dieselprijzen en berekende toeslagen</div></div>
+      <button class="btn btn-sm" onclick="addHistoryEntry()" data-i18n="btn_new_entry">+ Nieuwe invoer</button>
+    </div>
+    <div class="card mb20" id="hist-new-form" style="display:none">
+      <div class="card-head"><div class="card-title">Nieuwe dieselprijs invoeren</div></div>
+      <div class="card-body">
+        <div class="grid3">
+          <div class="form-group" style="margin:0"><label data-i18n="lbl_week">Week / datum</label><input type="text" id="hist-week" placeholder="bijv. wk 15 (06-04-2026)"></div>
+          <div class="form-group" style="margin:0"><label data-i18n="lbl_diesel_hist">Dieselprijs (€/ltr excl. BTW)</label><input type="number" id="hist-price" step="0.001" placeholder="2.232"></div>
+          <div class="form-group" style="margin:0;display:flex;align-items:flex-end"><button class="btn btn-primary w100" onclick="saveHistory()" data-i18n="btn_save_recalc">Opslaan &amp; herberekenen</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title" data-i18n="ct_updatelog">Update log</div></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th data-i18n="th_date">Datum</th><th data-i18n="th_week">Week</th><th>Diesel</th><th>Heppner NL</th><th>Ploeger</th><th>Kennis</th><th>Kuipers</th></tr></thead>
+          <tbody id="hist-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+
+const HEPPNER = [
+[0.4,700,179,191,201,276,276,304,322],[0.5,875,214,247,261,287,288,315,335],
+[0.8,1400,241,273,282,313,321,352,372],[1,1750,264,297,304,338,352,385,404],
+[1.2,2100,284,325,334,367,382,417,436],[1.5,2625,313,372,379,412,427,467,486],
+[1.6,2800,322,385,393,426,443,484,502],[2,3500,363,440,453,487,503,550,567],
+[2.4,4200,432,526,539,568,595,647,664],[2.5,4375,451,549,560,588,618,672,688],
+[2.8,4900,504,609,622,649,687,741,761],[3,5250,539,649,663,690,733,787,811],
+[3.2,5600,578,690,703,730,775,834,856],[3.5,6125,634,750,764,790,835,903,925],
+[3.6,6300,652,771,785,811,855,926,948],[4,7000,723,852,865,892,930,1019,1039],
+[4.4,7700,800,943,953,973,1006,1122,1141],[4.5,7875,819,967,973,994,1027,1145,1168],
+[4.8,8400,872,1032,1037,1054,1084,1221,1241],[5,8750,908,1075,1082,1095,1123,1269,1290],
+[5.2,9100,940,1107,1110,1136,1160,1318,1341],[5.5,9625,989,1157,1157,1197,1216,1392,1417],
+[5.6,9800,1005,1172,1170,1217,1236,1415,1442],[6,10500,1072,1232,1227,1298,1312,1508,1534],
+[6.4,11200,1126,1303,1296,1374,1388,1594,1620],[6.5,11375,1140,1319,1311,1393,1408,1616,1641],
+[6.8,11900,1181,1372,1366,1449,1465,1682,1706],[7,12250,1207,1406,1401,1488,1505,1724,1749],
+[7.2,12600,1238,1443,1436,1518,1545,1762,1788],[7.5,13125,1282,1495,1488,1561,1606,1820,1844],
+[7.6,13300,1299,1511,1506,1577,1628,1838,1861],[8,14000,1359,1578,1570,1638,1701,1910,1933],
+[8.4,14700,1414,1648,1647,1697,1777,1980,2009],[8.5,14875,1428,1663,1663,1712,1797,1997,2026],
+[8.8,15400,1470,1718,1722,1757,1853,2048,2076],[9,15750,1496,1753,1759,1785,1891,2080,2108],
+[9.2,16100,1525,1782,1790,1815,1930,2118,2145],[9.5,16625,1571,1828,1834,1861,1988,2175,2202],
+[9.6,16800,1585,1843,1848,1876,2005,2192,2221],[10,17500,1641,1902,1902,1935,2078,2264,2292],
+[10.4,18200,1701,1967,1967,2001,2154,2340,2367],[10.5,18375,1716,1983,1983,2017,2171,2359,2385],
+[10.8,18900,1757,2032,2032,2065,2224,2413,2443],[11,19250,1816,2096,2093,2123,2289,2479,2512],
+[11.2,19600,1851,2137,2132,2163,2338,2530,2560],[11.5,20125,1913,2205,2197,2228,2414,2609,2638],
+[12,21000,2007,2307,2301,2331,2529,2726,2756],[12.4,21700,2069,2373,2371,2401,2608,2806,2836],
+[13,22750,2167,2484,2485,2515,2733,2936,2967],[13.6,23800,2235,2564,2571,2601,2831,3037,3069]
+];
+
+const PLOEGER_NL = [
+[0.4,59.43],[0.5,73.42],[0.8,93.36],[1,116.17],[1.2,121.96],[1.5,151.09],
+[1.6,156.75],[2,179.69],[2.4,203.5],[2.5,212.47],[2.8,227.39],[3,233.16],
+[3.2,238.62],[3.5,244.73],[3.6,250.02],[4,263.15],[4.4,276.33],[4.5,281.09],
+[4.8,287.25],[5,290.87],[5.2,295.93],[5.5,302.6],[5.6,308.34],[6,324.03],
+[6.4,337.22],[6.5,341.12],[6.8,347.63],[7,354.18],[7.2,356.92],[7.5,362.66],
+[7.6,366.82],[8,383.22],[8.4,398.88],[8.8,414.53],[9,420.27],[9.6,430.79],
+[10,441.31],[10.4,451.83],[10.8,462.35],[11,468.11],[11.2,473.87],[12,536.52]
+];
+
+const PLOEGER_BE = [
+[0.4,77.26],[0.5,95.46],[0.8,121.37],[1,151.03],[1.2,158.57],[1.5,192.64],
+[1.6,199.85],[2,229.1],[2.4,259.47],[2.5,270.9],[2.8,289.95],[3,297.29],
+[3.2,304.25],[3.5,312.01],[3.6,318.77],[4,335.5],[4.4,345.39],[4.5,351.37],
+[4.8,359.07],[5,363.56]
+];
+
+const KENNIS = [
+[0.4,190.05,230.42],[0.5,209.68,251.15],[0.8,271.99,315.64],[1,294.99,347.36],
+[1.2,317.98,377.99],[1.5,348.65,408.66],[1.6,358.51,418.52],[2,389.22,459.05],
+[2.4,419.92,499.57],[2.5,426.51,509.43],[2.8,447.36,539.01],[3,461.62,559.82],
+[3.2,474.79,579.54],[3.5,495.64,610.21],[3.6,502.24,620.07],[4,529.67,660.6],
+[4.4,556.02,694.57],[4.5,562.6,703.34],[4.8,583.45,729.65],[5,597.71,747.19],
+[5.2,610.89,763.63],[5.5,631.74,789.94],[5.6,638.32,798.71],[6,665.76,832.69],
+[6.4,689.92,863.4],[6.5,696.5,872.16],[6.8,717.35,897.38],[7,729.44,912.74],
+[7.2,741.52,926.99],[7.5,761.27,953.31],[7.6,767.86,962.07],[8,790.93,990.6],
+[8.4,818.37,1024.58],[8.5,823.86,1031.17],[8.8,841.44,1048.75],[9,854.61,1063],
+[9.2,867.79,1076.18],[9.5,884.27,1093.76],[9.6,889.76,1099.25],[10,915.01,1127.78],
+[10.4,937,1149.75],[10.5,943.58,1157.44],[10.8,962.25,1178.28],[11,973.24,1189.27],
+[11.2,983.14,1200.26],[11.5,998.54,1216.75],[11.6,1004.03,1222.24],[12,1024.92,1243.13],
+[13.6,1045.03,1265.43]
+];
+
+const KUIPERS = [
+
+[0.5,  238, 338, 248,  371,    0,   5],
+[1.0,  313, 442, 323,  493,  732,  10],
+[1.5,  387, 548, 402,  657,  989,  15],
+[2.0,  460, 650, 478,  754, 1199,  20],
+[2.5,  530, 748, 549,  870, 1408,  25],
+[3.0,  600, 847, 623,  968, 1621,  30],
+[3.5,  669, 944, 695, 1080, 1801,  35],
+[4.0,  741,1043, 768, 1210, 1958,  40],
+[4.5,  810,1140, 839, 1321,    0,  45],
+[5.0,  877,1237, 910, 1419, 2341,  50],
+[5.5,  953,1335, 980, 1533,    0,  55],
+[6.0, 1034,1451,1071, 1616, 2704,  60],
+[6.5, 1113,1549,1146, 1745,    0,  65],
+[7.0, 1174,1653,1218, 1860, 3061,  70],
+[7.5, 1245,1751,1291, 1981,    0,  75],
+[8.0, 1317,1851,1364, 2083, 3397,  80],
+[8.5, 1388,1949,1436, 2185,    0,  85],
+[9.0, 1454,2045,1507, 2281, 3732,  90],
+[9.5, 1521,2143,1578, 2383,    0,  95],
+[10.0,1590,2239,1649, 2466, 4067, 100],
+[11.0,1664,2342,1724, 2643, 4347, 110],
+[12.0,1737,2447,1802, 2796, 4681, 120],
+[13.6,1800,2536,1868, 2917, 4793, 136]
+];
+
+const GLS_PARCEL = {
+'Nederland 1e': [4.95,5.33,5.96,6.21,7.84,10.03],
+'Nederland volg': [3.71,4.08,4.70,4.95,6.58,8.15],
+'België': [6.01,null,7.49,null,null,11.34],
+'Duitsland': [8.80,10.03,11.74,14.09,16.80,20.74],
+'Frankrijk': [8.43,null,10.35,null,null,14.27],
+'Italië': [20.19,24.79,31.99,38.69,49.12,62.04],
+'Spanje': [25.10,28.53,33.37,40.05,48.83,60.72],
+'Portugal': [25.10,28.53,33.37,40.05,48.83,60.72],
+'Griekenland': [27.99,35.86,50.37,64.64,86.63,111.89],
+'Oostenrijk': [14.30,16.26,19.36,23.24,29.06,37.06],
+'Polen': [25.23,30.11,34.58,39.95,45.75,52.37],
+'Luxemburg': [10.10,11.82,13.84,16.61,20.19,22.30],
+'Zweden': [26.94,30.79,35.38,41.70,48.95,57.58],
+'Groot-Brittannië': [17.09,18.81,22.06,26.32,30.72,41.31],
+'Zwitserland': [14.30,16.26,19.36,23.24,29.06,37.06]
+};
+
+function calcDOT_Heppner(diesel) {
+const basis = 1.39, stap = 0.05;
+if (diesel < basis) return 0;
+const stappen = Math.floor(Math.round((diesel - basis) / stap * 1e8) / 1e8);
+return Math.max(0, stappen / 100);
+}
+const STAFFELS = {};
+
+function calcDOT_Ploeger(diesel) {
+const basis = 65.96, aandeel = 0.20;
+const dot = ((diesel * 100 - basis) / basis) * aandeel;
+return Math.max(0, Math.round(dot * 1000) / 1000);
+}
+
+function calcDOT_Kuipers(diesel) {
+const basis = 0.873, stap = 0.044;
+if (diesel <= basis) return 0;
+const pct = Math.round(((diesel - basis) / stap) * 10) / 1000;
+return Math.max(0, pct);
+}
+
+function calcDOT_Kennis(diesel) {
+const basis = 0.8955, stapPrijs = 0.0115, stapPct = 0.005;
+if (diesel <= basis) return 0;
+const dot = ((diesel - basis) / stapPrijs) * stapPct;
+return Math.max(0, Math.floor(dot * 200) / 200);
+}
+
+let dotHistory = [
+{datum:'2026-03-31T07:16:20',tln_week:'wk 14 (30-03-2026)',diesel:2.232,heppner:16.0,ploeger:47.7,kennis:58.0,kuipers:30.9}
+];
+
+function fmt(n){ return n==null?'—':'€\u202f'+n.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.'); }
+function fmtN(n){ return n==null?'—':n.toFixed(2).replace('.',','); }
+function fmtP(p){ return (p*100).toFixed(1).replace('.',',')+'%'; }
+
+function calcDOT(diesel, carrier){
+if (carrier === 'heppner') return calcDOT_Heppner(diesel);
+if (carrier === 'kuipers') return calcDOT_Kuipers(diesel);
+if (carrier === 'kennis')  return calcDOT_Kennis(diesel);
+if (carrier === 'ploeger') return calcDOT_Ploeger(diesel);
+return 0;
+}
+
+function lookupLDM(table, ldm, col=1){
+let best = table[0];
+for(const row of table){ if(ldm >= row[0]) best = row; else break; }
+return best[col];
+}
+
+function lookupLDMExact(table, ldm, col=1){
+
+let best = null;
+for(const row of table){
+if(ldm <= row[0]+0.001){ best = row; break; }
+}
+if(!best) best = table[table.length-1];
+return best[col];
+}
+
+const TITLES = {
+'dot-formulas': 'DOT-formules & staffels',
+'admin': 'Tariefbeheer',
+'extra-costs': 'Bijkomende kosten',
+'vendor-rating': 'Vendor Rating',
+dashboard:'Dashboard', rates:'Tarieven & DOT', calculator:'Tarief berekenen',
+compare:'Vervoerder kiezen', invoice:'Factuur uploaden & controleren', history:'DOT Historie'
+};
+function goTo(id){
+document.querySelectorAll('.page').forEach(p=>{p.classList.remove('active');p.style.removeProperty('display');});
+document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+var targetPage = document.getElementById('page-'+id);
+if (targetPage) targetPage.classList.add('active');
+document.querySelectorAll('.nav-item').forEach(n=>{ if(n.getAttribute('onclick') && n.getAttribute('onclick').includes(id)) n.classList.add('active'); });
+var titleEl = document.getElementById('page-title');
+if (titleEl) titleEl.textContent = TITLES[id]||id;
+
+var mainEl = document.querySelector('.main');
+if (mainEl) mainEl.scrollTop = 0;
+window.scrollTo(0, 0);
+if(id==='rates') showRates();
+if(id==='compare') compareAll();
+if(id==='invoice') { invUpdate(); updateApiKeyStatus(); }
+if(id==='history') renderHistory();
+if(id==='extra-costs') renderExtraCosts();
+if(id==='vendor-rating') renderVendorRating();
+if(id==='dot-formulas') renderDotFormulas();
+}
+
+let currentDiesel = 2.232;
+function updateDOT(val){
+currentDiesel = parseFloat(val);
+const dp = fmtN(currentDiesel);
+document.getElementById('slider-val').textContent = dp;
+document.getElementById('live-diesel-val').textContent = dp;
+document.getElementById('hdr-diesel').textContent = '€'+dp;
+const dotH  = calcDOT(currentDiesel,'heppner');
+const dotP  = calcDOT(currentDiesel,'ploeger');
+const dotK  = calcDOT(currentDiesel,'kennis');
+const dotKu = calcDOT(currentDiesel,'kuipers');
+document.getElementById('dot-hep').textContent = fmtP(dotH);
+document.getElementById('dot-plo').textContent = fmtP(dotP);
+document.getElementById('dot-ken').textContent = fmtP(dotK);
+document.getElementById('dot-kui').textContent = fmtP(dotKu);
+document.getElementById('hdr-dot').textContent = fmtP(dotH);
+document.getElementById('db-diesel').textContent = fmtN(currentDiesel);
+var dbDotHep = document.getElementById('db-dot-hep'); if (dbDotHep) { dbDotHep.querySelector('span') ? dbDotHep.childNodes[0].textContent = fmtP(dotH) : dbDotHep.textContent = fmtP(dotH); }
+
+var calcDieselDate = document.getElementById('calc-diesel-date');
+if (calcDieselDate) calcDieselDate.value = currentDiesel;
+var calcDieselLinkVal = document.getElementById('calc-diesel-link-val');
+if (calcDieselLinkVal) calcDieselLinkVal.textContent = fmtN(currentDiesel);
+var cmpDieselDate = document.getElementById('cmp-diesel-date');
+if (cmpDieselDate) cmpDieselDate.value = currentDiesel;
+var calcDotEl = document.getElementById('calc-dot');
+if (calcDotEl) calcDotEl.value = dotH;
+var calcDotVal = document.getElementById('calc-dot-val');
+if (calcDotVal) calcDotVal.textContent = fmtP(dotH);
+var cmpDotEl = document.getElementById('cmp-dot');
+if (cmpDotEl) cmpDotEl.value = dotH;
+var cmpDotVal = document.getElementById('cmp-dot-val');
+if (cmpDotVal) cmpDotVal.textContent = fmtP(dotH);
+calcUpdate(); compareAll();
+}
+
+function updateHepES(val) {
+const pct = Math.max(0, parseFloat(val) || 0);
+
+const dbEl = document.getElementById('db-dot-hep-es');
+if (dbEl) dbEl.textContent = pct.toFixed(1).replace('.',',') + '%';
+
+const carrier = (document.getElementById('calc-carrier') ? document.getElementById('calc-carrier').value : 'kuipers');
+if (carrier === 'heppner') {
+document.getElementById('calc-dot').value = pct / 100;
+var cdv = document.getElementById('calc-dot-val'); if (cdv) cdv.textContent = pct.toFixed(1).replace('.',',') + '%';
+calcUpdate();
+}
+
+const dest = (document.getElementById('cmp-dest') ? document.getElementById('cmp-dest').value : 'nl');
+if (dest === 'es') {
+document.getElementById('cmp-dot').value = pct / 100;
+document.getElementById('cmp-dot-val').textContent = pct.toFixed(1).replace('.',',') + '%';
+compareAll();
+}
+}
+
+function showRates(){
+const c = document.getElementById('rates-carrier').value;
+const el = document.getElementById('rates-content');
+let html = '';
+if(c==='heppner'){
+html = `<div class="alert alert-green mb12"><span class="alert-icon">ℹ</span>Incl. Franse tol · Excl. BTW · Excl. DOT-floater · Zomertoeslag sept-okt +7,5% · Orderverstrekking vóór 15:00</div>
+<div class="card"><div class="card-head"><div class="card-title">Heppner — Tarieven Export Spanje 2026</div><div class="card-sub">7 Zones (A t/m G) · per laadmeter</div></div>
+<div class="table-wrap"><table><thead><tr><th>LDM</th><th>Max kg</th><th>Zone A</th><th>Zone B</th><th>Zone C</th><th>Zone D</th><th>Zone E</th><th>Zone F</th><th>Zone G</th></tr></thead><tbody>`;
+for(const r of HEPPNER) html+=`<tr><td>${r[0]}</td><td>${r[1].toLocaleString('nl')}</td>${r.slice(2).map(v=>`<td class="text-mono">${fmt(v)}</td>`).join('')}</tr>`;
+html+='</tbody></table></div></div>';
+} else if(c==='ploeger'){
+html = `<div class="alert alert-green mb12"><span class="alert-icon">ℹ</span>Laden NL-80 Nunspeet · NL: 1 werkdag · BE: 1-2 werkdagen · Max FTL NL: 12 LDM / €536,52 · BE: max 5 LDM · Excl. BTW · Excl. DOT</div>
+<div class="grid2 mb12">
+<div class="card"><div class="card-head"><div class="card-title">Ploeger — Nederland</div></div><div class="table-wrap"><table><thead><tr><th>LDM</th><th>Tarief</th></tr></thead><tbody>`;
+for(const r of PLOEGER_NL) html+=`<tr><td>${r[0]}</td><td class="text-mono">${fmt(r[1])}</td></tr>`;
+html+=`</tbody></table></div></div>
+<div class="card"><div class="card-head"><div class="card-title">Ploeger — België</div></div><div class="table-wrap"><table><thead><tr><th>LDM</th><th>Tarief</th></tr></thead><tbody>`;
+for(const r of PLOEGER_BE) html+=`<tr><td>${r[0]}</td><td class="text-mono">${fmt(r[1])}</td></tr>`;
+html+='</tbody></table></div></div></div>';
+} else if(c==='kennis'){
+html = `<div class="alert alert-green mb12"><span class="alert-icon">ℹ</span>Incl. tol · Excl. DOT-L 37% · Klep +10% (min €50, max €185) · Dep.60 = Noord/centraal FR · Dep.76 = Zuid/kust FR</div>
+<div class="card"><div class="card-head"><div class="card-title">Kennis Transport — Frankrijk 2026</div><div class="card-sub">Depot 60 & 76</div></div>
+<div class="table-wrap"><table><thead><tr><th>LDM</th><th>Depot 60</th><th>Depot 76</th></tr></thead><tbody>`;
+for(const r of KENNIS) html+=`<tr><td>${r[0]}</td><td class="text-mono">${fmt(r[1])}</td><td class="text-mono">${fmt(r[2])}</td></tr>`;
+html+='</tbody></table></div></div>';
+} else if(c==='kuipers'){
+html = `<div class="alert alert-green mb12"><span class="alert-icon">ℹ</span>Incl. D-Maut, AT-tol, CH-LSVA · Excl. BTW · Excl. dieseltoeslag · Fix-toeslag €58/zending · +3,6% indexatie 2026</div>
+<div class="card"><div class="card-head"><div class="card-title">Kuipers Logistics — IT / PT / GR 2026</div></div>
+<div class="table-wrap"><table><thead><tr><th>LDM</th><th>IT-29015</th><th>IT Colleferro</th><th>IT Rivalta</th><th>Portugal</th><th>Griekenland</th></tr></thead><tbody>`;
+for(const r of KUIPERS) html+=`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td class="text-mono">${fmt(v)}</td>`).join('')}</tr>`;
+html+='</tbody></table></div></div>';
+} else if(c==='gls'){
+html = `<div class="alert alert-amber mb12"><span class="alert-icon">⚠</span>GLS hanteert een variabele energietoeslag. Totaalprijs is excl. deze toeslag — raadpleeg gls.nl voor actueel %.</div>
+<div class="card mb12"><div class="card-head"><div class="card-title">GLS Parcel — Direct Delivery Plus Nederland</div><div class="card-sub">Met handtekening · aanv. verzekering €500</div></div>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>≤2 kg</th><th>≤5 kg</th><th>≤10 kg</th><th>≤15 kg</th><th>≤25 kg</th><th>≤32 kg</th></tr></thead><tbody>
+<tr><td>1e pakket</td>${[4.95,5.33,5.96,6.21,7.84,10.03].map(v=>`<td class="text-mono">${fmt(v)}</td>`).join('')}</tr>
+<tr><td>Volgpakket</td>${[3.71,4.08,4.70,4.95,6.58,8.15].map(v=>`<td class="text-mono">${fmt(v)}</td>`).join('')}</tr>
+</tbody></table></div></div>
+<div class="card mb12"><div class="card-head"><div class="card-title">GLS Euro Direct Delivery — Europa</div><div class="card-sub">Per pakket · eigen risico €50</div></div>
+<div class="table-wrap"><table><thead><tr><th>Land</th><th>≤2 kg</th><th>≤5 kg</th><th>≤10 kg</th><th>≤15 kg</th><th>≤25 kg</th><th>≤32 kg</th></tr></thead><tbody>`;
+for(const [land,prijzen] of Object.entries(GLS_PARCEL)){
+if(land.includes('1e')||land.includes('volg')) continue;
+html+=`<tr><td>${land}</td>${prijzen.map(v=>v==null?'<td class="text-muted">—</td>':`<td class="text-mono">${fmt(v)}</td>`).join('')}</tr>`;
+}
+html+=`</tbody></table></div></div>
+<div class="card"><div class="card-head"><div class="card-title">GLS BusinessFreight — Nederland</div></div>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>1e eenheid</th><th>Volgende</th></tr></thead><tbody>
+<tr><td>Standaard pallet (80×120cm)</td><td class="text-mono">${fmt(76.62)}</td><td class="text-mono">${fmt(65.14)}</td></tr>
+<tr><td>Blok pallet (100×120cm)</td><td class="text-mono">${fmt(95.77)}</td><td class="text-mono">${fmt(81.40)}</td></tr>
+<tr><td>Mini pallet</td><td class="text-mono">${fmt(38.79)}</td><td class="text-mono">${fmt(32.99)}</td></tr>
+<tr><td>Oversized pallet</td><td class="text-mono">${fmt(153.22)}</td><td class="text-mono">${fmt(130.25)}</td></tr>
+<tr><td>Collo</td><td class="text-mono">${fmt(38.65)}</td><td class="text-mono">${fmt(19.34)}</td></tr>
+</tbody></table></div></div>`;
+} else if(c==='ne'){
+html = `<div class="card mb12"><div class="card-head"><div class="card-title">NE Distriservice — B2C (klantnr. 7181)</div><div class="card-sub">Geen dieseltoeslag</div></div>
+<div class="table-wrap"><table><thead><tr><th>Zone</th><th>Eenheid</th><th>Stoptarief</th><th>Per eenheid</th><th>Opmerking</th></tr></thead><tbody>
+<tr><td>NL intern (B&C Nunspeet)</td><td>Collo</td><td>—</td><td>€ 3,57</td><td>Geen stoptarief</td></tr>
+<tr><td>NL niet-intern</td><td>Collo</td><td>€ 16,79</td><td>€ 3,43</td><td>Stoptarief + collo</td></tr>
+<tr><td>Nederland (LDM)</td><td>Laadmeter</td><td>—</td><td>€ 148,28</td><td>Per laadmeter</td></tr>
+<tr><td>Waddeneilanden</td><td>Collo</td><td>€ 20,01</td><td>€ 3,08</td><td>Stoptarief + collo</td></tr>
+<tr><td>België</td><td>Collo</td><td>€ 19,62</td><td>€ 2,41</td><td>Stoptarief + collo</td></tr>
+</tbody></table></div></div>
+<div class="card mb12"><div class="card-head"><div class="card-title">NE Distriservice — Brico Plan-It (klantnr. 7346)</div></div>
+<div class="table-wrap"><table><thead><tr><th>Zone</th><th>Stoptarief</th><th>Per collo</th></tr></thead><tbody>
+<tr><td>Nederland</td><td>—</td><td>€ 2,88</td></tr><tr><td>België</td><td>—</td><td>€ 2,88</td></tr>
+</tbody></table></div></div>
+<div class="card"><div class="card-head"><div class="card-title">Toeslagen NE Distriservice</div></div>
+<div class="table-wrap"><table><thead><tr><th>Toeslag</th><th>Code</th><th>Tarief</th></tr></thead><tbody>
+<tr><td>Buitenleverschema NL</td><td>BLS</td><td>€ 49,00</td></tr>
+<tr><td>Buitenleverschema BE/Lux</td><td>BLSB</td><td>€ 41,00</td></tr>
+<tr><td>Tijdslevering NL</td><td>STL</td><td>€ 46,00</td></tr>
+<tr><td>Tijdslevering BE/Lux</td><td>STLB</td><td>€ 44,00</td></tr>
+<tr><td>Tijdslev. + buitenlever NL</td><td>TBL</td><td>€ 77,00</td></tr>
+<tr><td>Tijdslev. + buitenlever BE/L</td><td>TBLB</td><td>€ 61,00</td></tr>
+<tr><td>Gewichttoeslag &gt;23 kg</td><td>—</td><td>€ 15,00</td></tr>
+<tr><td>Gewichttoeslag &gt;31,5 kg</td><td>—</td><td>€ 45,00</td></tr>
+</tbody></table></div></div>`;
+}
+el.innerHTML = html;
+}
+
+function calcUpdate(){
+const carrier = document.getElementById('calc-carrier').value;
+const zoneEl  = document.getElementById('zone-row');
+if (zoneEl) zoneEl.classList.toggle('hidden', !carrier.startsWith('heppner'));
+const ldm  = parseFloat(document.getElementById('calc-ldm').value)||0;
+const dot  = parseFloat(document.getElementById('calc-dot').value)||0;
+const time = parseFloat(document.getElementById('calc-time').value)||0;
+const klep = parseInt(document.getElementById('calc-klep').value)||0;
+const fix  = parseFloat(document.getElementById('calc-fix').value)||0;
+let base = 0, rows = [], carrier_dot = 'heppner';
+
+if(carrier==='heppner'){
+const zone = parseInt(document.getElementById('calc-zone').value);
+const r = HEPPNER.find(r=>ldm<=r[0]+.001) || HEPPNER[HEPPNER.length-1];
+base = r[zone+2];
+carrier_dot = 'heppner';
+rows = [{label:'Zone '+['A','B','C','D','E','F','G'][zone]+' tarief',val:base}];
+} else if(carrier==='ploeger_nl'){
+const r = PLOEGER_NL.find(r=>ldm<=r[0]+.001)||PLOEGER_NL[PLOEGER_NL.length-1];
+base = r[1]; carrier_dot='ploeger';
+rows=[{label:'Ploeger NL tarief',val:base}];
+} else if(carrier==='ploeger_be'){
+const r = PLOEGER_BE.find(r=>ldm<=r[0]+.001)||PLOEGER_BE[PLOEGER_BE.length-1];
+base = r[1]; carrier_dot='ploeger';
+rows=[{label:'Ploeger BE tarief',val:base}];
+} else if(carrier==='kennis_60'){
+const r = KENNIS.find(r=>ldm<=r[0]+.001)||KENNIS[KENNIS.length-1];
+base = r[1]; carrier_dot='kennis';
+rows=[{label:'Kennis Dep.60 tarief',val:base}];
+} else if(carrier==='kennis_76'){
+const r = KENNIS.find(r=>ldm<=r[0]+.001)||KENNIS[KENNIS.length-1];
+base = r[2]; carrier_dot='kennis';
+rows=[{label:'Kennis Dep.76 tarief',val:base}];
+} else if(carrier==='kuipers_it'){
+const r = KUIPERS.find(r=>ldm<=r[0]+.001)||KUIPERS[KUIPERS.length-1];
+base = r[1]; carrier_dot='kuipers';
+rows=[{label:'Kuipers IT-29015',val:base}];
+} else if(carrier==='kuipers_pt'){
+const r = KUIPERS.find(r=>ldm<=r[0]+.001)||KUIPERS[KUIPERS.length-1];
+base = r[4]; carrier_dot='kuipers';
+rows=[{label:'Kuipers Portugal',val:base}];
+} else if(carrier==='kuipers_gr'){
+const r = KUIPERS.find(r=>ldm<=r[0]+.001)||KUIPERS[KUIPERS.length-1];
+base = r[5]; carrier_dot='kuipers';
+rows=[{label:'Kuipers Griekenland',val:base}];
+}
+
+if(!base){ document.getElementById('calc-total').textContent='—'; document.getElementById('calc-breakdown').innerHTML=''; return; }
+
+const dotAmt = base * dot;
+let klepAmt = 0;
+if(klep && (carrier==='kennis_60'||carrier==='kennis_76')){
+klepAmt = Math.min(185, Math.max(50, base*0.10));
+rows.push({label:'Kleppenservice (10%)',val:klepAmt});
+}
+const total = base + dotAmt + klepAmt + time + fix;
+rows.push({label:`DOT (${fmtP(dot)})`,val:dotAmt});
+if(time>0) rows.push({label:'Tijdslevering',val:time});
+if(fix>0)  rows.push({label:'Fix-toeslag Kuipers',val:fix});
+rows.push({label:'Totaal excl. BTW',val:total,total:true});
+
+document.getElementById('calc-total').textContent = fmt(total);
+document.getElementById('calc-breakdown').innerHTML = rows.map(r=>
+`<div class="calc-row ${r.total?'total-row':''}"><span>${r.label}</span><span>${fmt(r.val)}</span></div>`
+).join('');
+}
+
+function compareAll(){
+const dest = document.getElementById('cmp-dest').value;
+const ldm  = parseFloat(document.getElementById('cmp-ldm').value)||1;
+const kg   = parseFloat(document.getElementById('cmp-kg').value)||0;
+const cmpDiesel = parseFloat((document.getElementById('cmp-diesel-date') ? document.getElementById('cmp-diesel-date').value : currentDiesel)) || currentDiesel;
+const results = [];
+
+if(dest==='nl'){
+const r = PLOEGER_NL.find(r=>ldm<=r[0]+.001)||PLOEGER_NL[PLOEGER_NL.length-1];
+const base=r[1]; results.push({carrier:'Ploeger',dienst:'Groupage NL',base,dot:base*calcDOT(cmpDiesel,'ploeger'),total:base+base*calcDOT(cmpDiesel,'ploeger'),transit:'1 werkdag',ok:true});
+results.push({carrier:'NE Distriservice',dienst:'B2C NL intern',base:3.57,dot:0,total:3.57,transit:'1-2 werkdagen',ok:true,note:'per collo'});
+} else if(dest==='be'){
+const r = PLOEGER_BE.find(r=>ldm<=r[0]+.001)||PLOEGER_BE[PLOEGER_BE.length-1];
+const base=r[1]; results.push({carrier:'Ploeger',dienst:'Groupage BE',base,dot:base*calcDOT(cmpDiesel,'ploeger'),total:base+base*calcDOT(cmpDiesel,'ploeger'),transit:'1-2 werkdagen',ok:true});
+results.push({carrier:'NE Distriservice',dienst:'B2C België',base:19.62+2.41,dot:0,total:19.62+2.41,transit:'2-3 werkdagen',ok:true,note:'stop+collo'});
+} else if(dest==='es'){
+for(let z=0;z<7;z++){
+const r=HEPPNER.find(r=>ldm<=r[0]+.001)||HEPPNER[HEPPNER.length-1];
+const base=r[z+2], dotAmt=base*calcDOT(cmpDiesel,'heppner');
+results.push({carrier:'Heppner',dienst:'Zone '+['A','B','C','D','E','F','G'][z],base,dot:dotAmt,total:base+dotAmt,transit:'48-96 uur',ok:ldm<=13.6});
+}
+results.push({carrier:'GLS Parcel',dienst:'Euro Direct Delivery',base:25.10,dot:0,total:25.10,transit:'4-6 werkdagen',ok:kg<=32,note:'per pakket ≤32kg'});
+} else if(dest==='fr'){
+for(let d=0;d<2;d++){
+const r=KENNIS.find(r=>ldm<=r[0]+.001)||KENNIS[KENNIS.length-1];
+const base=r[d+1], dotAmt=base*calcDOT(cmpDiesel,'kennis');
+results.push({carrier:'Kennis',dienst:'Depot '+['60','76'][d],base,dot:dotAmt,total:base+dotAmt,transit:'~72-96 uur',ok:ldm<=13.6});
+}
+results.push({carrier:'GLS Parcel',dienst:'Euro Direct Delivery',base:8.43,dot:0,total:8.43,transit:'3-5 werkdagen',ok:kg<=32,note:'per pakket ≤32kg'});
+} else if(dest==='it'){
+const r=KUIPERS.find(r=>ldm<=r[0]+.001)||KUIPERS[KUIPERS.length-1];
+const base=r[1], dotAmt=base*calcDOT(cmpDiesel,'kuipers');
+results.push({carrier:'Kuipers',dienst:'IT-29015 Castel',base,dot:dotAmt+58,total:base+dotAmt+58,transit:'laden ma→lossen wo',ok:ldm<=13.6,note:'+€58 fix'});
+results.push({carrier:'GLS Parcel',dienst:'Euro Direct Delivery',base:20.19,dot:0,total:20.19,transit:'4-6 werkdagen',ok:kg<=32,note:'per pakket'});
+} else if(dest==='pt'){
+const r=KUIPERS.find(r=>ldm<=r[0]+.001)||KUIPERS[KUIPERS.length-1];
+const base=r[4], dotAmt=base*calcDOT(cmpDiesel,'kuipers');
+results.push({carrier:'Kuipers',dienst:'Portugal',base,dot:dotAmt+58,total:base+dotAmt+58,transit:'laden do/vr→lossen di',ok:ldm<=13.6,note:'+€58 fix'});
+results.push({carrier:'GLS Parcel',dienst:'Euro Direct Delivery',base:25.10,dot:0,total:25.10,transit:'4-6 werkdagen',ok:kg<=32,note:'per pakket'});
+} else if(dest==='gr'){
+const r=KUIPERS.find(r=>ldm<=r[0]+.001)||KUIPERS[KUIPERS.length-1];
+const base=r[5], dotAmt=base*calcDOT(cmpDiesel,'kuipers');
+results.push({carrier:'Kuipers',dienst:'GR-19600 Mandra',base,dot:dotAmt+58,total:base+dotAmt+58,transit:'laden wo→lossen vr+1wk',ok:ldm<=13.6,note:'+€58 fix'});
+results.push({carrier:'GLS Parcel',dienst:'Euro Direct Delivery',base:27.99,dot:0,total:27.99,transit:'5-7 werkdagen',ok:kg<=32,note:'per pakket'});
+}
+
+const validResults = results.filter(r=>r.ok).sort((a,b)=>a.total-b.total);
+let html = '';
+validResults.forEach((r,i)=>{
+const best = i===0;
+html+=`<tr class="${best?'best-row':''}">
+<td>${best?'★':i+1}</td>
+<td class="font-medium">${r.carrier}</td>
+<td>${r.dienst}${r.note?` <span class="text-muted">(${r.note})</span>`:''}</td>
+<td class="text-mono">${fmt(r.base)}</td>
+<td class="text-mono">${fmt(r.dot)}</td>
+<td class="text-mono font-medium">${fmt(r.total)}</td>
+<td>${r.transit}</td>
+<td><span class="badge badge-green">✓ Ja</span></td>
+</tr>`;
+});
+if(results.filter(r=>!r.ok).length){
+results.filter(r=>!r.ok).forEach(r=>{
+html+=`<tr style="opacity:.5"><td>—</td><td>${r.carrier}</td><td>${r.dienst}</td><td colspan="4" class="text-muted">Niet beschikbaar voor deze route/grootte</td><td><span class="badge badge-gray">✗ Nee</span></td></tr>`;
+});
+}
+document.getElementById('cmp-body').innerHTML = html || '<tr><td colspan="8" class="text-muted" style="text-align:center;padding:20px">Geen vervoerders beschikbaar voor deze combinatie</td></tr>';
+var destForDot = dest;
+var ctypeForDot = destForDot === 'nl' || destForDot === 'be' ? 'ploeger' :
+destForDot === 'es' ? 'heppner' :
+destForDot === 'fr' ? 'kennis' : 'kuipers';
+var dotForDest = calcDOT(cmpDiesel, ctypeForDot);
+var cmpDotValEl = document.getElementById('cmp-dot-val');
+if (cmpDotValEl) cmpDotValEl.textContent = fmtP(dotForDest) + ' (' + ctypeForDot.charAt(0).toUpperCase() + ctypeForDot.slice(1) + ')';
+var cmpDotEl = document.getElementById('cmp-dot');
+if (cmpDotEl) cmpDotEl.value = dotForDest;
+}
+
+function calcUpdateDiesel() {
+const diesel = parseFloat(document.getElementById('calc-diesel-date').value) || currentDiesel;
+const carrier = document.getElementById('calc-carrier').value;
+
+const ctype = carrier.startsWith('heppner') ? 'heppner' :
+carrier.startsWith('ploeger') ? 'ploeger' :
+carrier.startsWith('kennis')  ? 'kennis'  : 'kuipers';
+const dot = calcDOT(diesel, ctype);
+
+document.getElementById('calc-dot').value = dot;
+
+const names = {heppner:'Heppner NL',ploeger:'Ploeger',kennis:'Kennis',kuipers:'Kuipers'};
+document.getElementById('calc-dot-auto').textContent = fmtP(dot);
+document.getElementById('calc-dot-carrier-name').textContent = '(' + names[ctype] + ')';
+document.getElementById('calc-diesel-link-val').textContent = fmtN(currentDiesel);
+calcUpdate();
+}
+
+function calcUpdateDieselLink() {
+document.getElementById('calc-diesel-date').value = currentDiesel.toFixed(3);
+calcUpdateDiesel();
+}
+
+function invCarrierChanged() {
+const carrier = document.getElementById('inv-carrier').value;
+const dotHint = document.getElementById('inv-dot-hint');
+const carrierBase = carrier.startsWith('heppner') ? 'heppner' :
+carrier.startsWith('ploeger') ? 'ploeger' :
+carrier.startsWith('kennis')  ? 'kennis'  : 'kuipers';
+const dot = calcDOT(currentDiesel, carrierBase);
+const carrierNames = {heppner:'Heppner ES (floater)',ploeger:'Ploeger',kennis:'Kennis',kuipers:'Kuipers'};
+dotHint.innerHTML = `<strong>Verwachte DOT</strong> op basis van huidige dieselprijs (€${fmtN(currentDiesel)}/ltr): ` +
+`<strong style="color:var(--accent2)">${fmtP(dot)}</strong> ` +
+`<span style="color:var(--color-text-tertiary)">(${carrierNames[carrierBase] || carrierBase})</span><br>` +
+`<span style="font-size:11px">Let op: peildatum verschilt per vervoerder — zie DOT Historie voor actuele waarden.</span>`;
+}
+
+function invUpdateDotManual() {
+const pct = parseFloat(document.getElementById('inv-dot-pct-manual').value) || 0;
+const basis = parseFloat(document.getElementById('inv-transport').value) || 0;
+if (basis > 0 && pct > 0) {
+const calc = basis * pct / 100;
+document.getElementById('inv-dot-eur').value = calc.toFixed(2);
+}
+invUpdate();
+}
+
+function invUpdate(){
+const carrier  = document.getElementById('inv-carrier').value;
+const zoneEl   = document.getElementById('inv-zone-row');
+zoneEl.classList.toggle('hidden', !carrier.startsWith('heppner'));
+const ldm      = parseFloat(document.getElementById('inv-ldm').value)||0;
+const invTrans = parseFloat(document.getElementById('inv-transport').value)||0;
+const invDot   = parseFloat(document.getElementById('inv-dot-eur').value)||0;
+const invExtra      = parseFloat(document.getElementById('inv-extra').value)||0;
+const invTijdslev   = parseFloat((document.getElementById('inv-tijdslev') ? document.getElementById('inv-tijdslev').value : '0'))||0;
+const invWachturen  = parseFloat((document.getElementById('inv-wachturen') ? document.getElementById('inv-wachturen').value : '0'))||0;
+const invExtraAdres = parseFloat((document.getElementById('inv-extra-adres') ? document.getElementById('inv-extra-adres').value : '0'))||0;
+const invCo2        = parseFloat((document.getElementById('inv-co2') ? document.getElementById('inv-co2').value : '0'))||0;
+const invTotal = invTrans + invDot + invExtra + invTijdslev + invWachturen + invExtraAdres + invCo2;
+
+let calcBase = 0, dotCarrier = 'heppner', info = '';
+
+if(carrier==='heppner'){
+const zone = parseInt(document.getElementById('inv-zone').value);
+const r = HEPPNER.find(r=>ldm<=r[0]+.001)||HEPPNER[HEPPNER.length-1];
+calcBase = r[zone+2];
+dotCarrier='heppner'; info=`Zone ${['A','B','C','D','E','F','G'][zone]} · LDM ${r[0]}`;
+} else if(carrier==='ploeger_nl'){
+const r=PLOEGER_NL.find(r=>ldm<=r[0]+.001)||PLOEGER_NL[PLOEGER_NL.length-1];
+calcBase=r[1]; dotCarrier='ploeger'; info=`LDM ${r[0]}`;
+} else if(carrier==='ploeger_be'){
+const r=PLOEGER_BE.find(r=>ldm<=r[0]+.001)||PLOEGER_BE[PLOEGER_BE.length-1];
+calcBase=r[1]; dotCarrier='ploeger'; info=`LDM ${r[0]}`;
+} else if(carrier==='kennis_60'){
+const r=KENNIS.find(r=>ldm<=r[0]+.001)||KENNIS[KENNIS.length-1];
+calcBase=r[1]; dotCarrier='kennis'; info=`Depot 60 · LDM ${r[0]}`;
+} else if(carrier==='kennis_76'){
+const r=KENNIS.find(r=>ldm<=r[0]+.001)||KENNIS[KENNIS.length-1];
+calcBase=r[2]; dotCarrier='kennis'; info=`Depot 76 · LDM ${r[0]}`;
+} else if(carrier==='kuipers_it'){
+const r=KUIPERS.find(r=>ldm<=r[0]+.001)||KUIPERS[KUIPERS.length-1];
+calcBase=r[1]; dotCarrier='kuipers'; info=`IT-29015 · LDM ${r[0]}`;
+} else if(carrier==='kuipers_pt'){
+const r=KUIPERS.find(r=>ldm<=r[0]+.001)||KUIPERS[KUIPERS.length-1];
+calcBase=r[4]; dotCarrier='kuipers'; info=`Portugal · LDM ${r[0]}`;
+} else if(carrier==='kuipers_gr'){
+const r=KUIPERS.find(r=>ldm<=r[0]+.001)||KUIPERS[KUIPERS.length-1];
+calcBase=r[5]; dotCarrier='kuipers'; info=`Griekenland · LDM ${r[0]}`;
+}
+
+const tariffDiff  = invTrans - calcBase;
+const dotPct      = invTrans > 0 ? invDot / invTrans : 0;
+const tariffOk    = Math.abs(tariffDiff) < 0.05;
+const tariffClass = tariffOk ? 'match-ok' : (tariffDiff > 0 ? 'match-warn' : 'match-err');
+const tariffIcon  = tariffOk ? '✓' : (tariffDiff > 0 ? '▲' : '▼');
+
+document.getElementById('inv-result-body').innerHTML = `
+<div class="mb12" style="font-size:12px;color:var(--muted)">${info}</div>
+<table style="width:100%;font-size:13px;border-collapse:collapse;">
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 0;color:var(--muted)">Tarief tariefkaart</td><td style="text-align:right;font-family:'SF Mono','Menlo','Courier New',monospace;font-weight:500">${fmt(calcBase)}</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 0;color:var(--muted)">Tarief op factuur</td><td style="text-align:right;font-family:'SF Mono','Menlo','Courier New',monospace;font-weight:500">${fmt(invTrans)}</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 0;color:var(--muted)">Verschil tarief</td><td style="text-align:right;" class="${tariffClass}">${tariffIcon} ${fmt(Math.abs(tariffDiff))}</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 0;color:var(--muted)">DOT % op factuur</td><td style="text-align:right;font-family:'SF Mono','Menlo','Courier New',monospace">${fmtP(dotPct)}</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 0;color:var(--muted)">DOT bedrag</td><td style="text-align:right;font-family:'SF Mono','Menlo','Courier New',monospace">${fmt(invDot)}</td></tr>
+${invTijdslev>0?`<tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 0;color:var(--muted)">Tijdslevering</td><td style="text-align:right;font-family:'SF Mono','Menlo','Courier New',monospace">${fmt(invTijdslev)}</td></tr>`:''}
+${invWachturen>0?`<tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 0;color:var(--muted)">Wachturen</td><td style="text-align:right;font-family:'SF Mono','Menlo','Courier New',monospace">${fmt(invWachturen)}</td></tr>`:''}
+${invExtraAdres>0?`<tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 0;color:var(--muted)">Extra Adres / uitleverkosten</td><td style="text-align:right;font-family:'SF Mono','Menlo','Courier New',monospace">${fmt(invExtraAdres)}</td></tr>`:''}
+${invCo2>0?`<tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 0;color:var(--muted)">CO2-belasting</td><td style="text-align:right;font-family:'SF Mono','Menlo','Courier New',monospace">${fmt(invCo2)}</td></tr>`:''}
+${invExtra>0?`<tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 0;color:var(--muted)">Overige toeslagen</td><td style="text-align:right;font-family:'SF Mono','Menlo','Courier New',monospace">${fmt(invExtra)}</td></tr>`:''}
+<tr><td style="padding:9px 0;font-weight:600">Totaal factuur</td><td style="text-align:right;font-family:'SF Mono','Menlo','Courier New',monospace;font-weight:600;font-size:16px">${fmt(invTotal)}</td></tr>
+</table>
+<div class="alert ${tariffOk?'alert-green':'alert-amber'} mt12">
+<span class="alert-icon">${tariffOk?'✓':'⚠'}</span>
+<div><strong>Tarief: ${tariffOk?'Correct — exacte match met tariefkaart':'Afwijking van '+fmt(Math.abs(tariffDiff))}</strong><br>
+<span style="font-size:12px">DOT van ${fmtP(dotPct)} is de DOT-floater op factuurdatum — vergelijk met actuele TLN-weekprijs voor verificatie.</span></div>
+</div>`;
+}
+
+function renderHistory(){
+const tbody = document.getElementById('hist-body');
+tbody.innerHTML = dotHistory.slice().reverse().map(h=>`
+<tr>
+<td class="text-muted">${h.datum.slice(0,10)}</td>
+<td>${h.tln_week}</td>
+<td class="text-mono">€ ${fmtN(h.diesel)}</td>
+<td class="text-mono">${h.heppner.toFixed(1)}%</td>
+<td class="text-mono">${h.ploeger.toFixed(1)}%</td>
+<td class="text-mono">${h.kennis.toFixed(1)}%</td>
+<td class="text-mono">${h.kuipers.toFixed(1)}%</td>
+</tr>`).join('');
+}
+
+function addHistoryEntry(){
+const f = document.getElementById('hist-new-form');
+f.style.display = f.style.display==='none'?'block':'none';
+}
+
+function saveHistory(){
+const week  = document.getElementById('hist-week').value;
+const price = parseFloat(document.getElementById('hist-price').value.replace(',','.'));
+if(!week || isNaN(price) || price<0.5 || price>5) { alert('Vul een geldige week en prijs in.'); return; }
+const entry = {
+datum: new Date().toISOString(),
+tln_week: week,
+diesel: price,
+heppner: calcDOT(price,'heppner')*100,
+ploeger: calcDOT(price,'ploeger')*100,
+kennis:  calcDOT(price,'kennis')*100,
+kuipers: calcDOT_Kuipers(price)*100
+};
+dotHistory.push(entry);
+
+updateDOT(price);
+document.getElementById('diesel-slider').value = price;
+document.getElementById('hist-new-form').style.display = 'none';
+document.getElementById('hist-week').value = '';
+document.getElementById('hist-price').value = '';
+renderHistory();
+}
+
+function renderDotFormulas() {
+const dieselPrijzen = [1.50, 1.60, 1.70, 1.75, 1.80, 1.90, 2.00, 2.05, 2.10, 2.20, 2.232, 2.30, 2.40, 2.50];
+const kennis_body = document.getElementById('kennis-staffel');
+if (kennis_body) {
+kennis_body.innerHTML = dieselPrijzen.map(d => {
+const dot = calcDOT(d, 'kennis');
+const hi = Math.abs(d - currentDiesel) < 0.01;
+return `<tr style="${hi ? 'background:var(--green-light);font-weight:600' : ''}"><td style="padding:4px 8px;border-bottom:1px solid var(--border)">€ ${d.toFixed(3).replace('.',',')} ${hi ? '◀ actueel' : ''}</td><td style="padding:4px 8px;border-bottom:1px solid var(--border);text-align:right">${fmtP(dot)}</td></tr>`;
+}).join('');
+}
+const ploeger_body = document.getElementById('ploeger-staffel');
+if (ploeger_body) {
+ploeger_body.innerHTML = dieselPrijzen.map(d => {
+const dot = calcDOT(d, 'ploeger');
+const hi = Math.abs(d - currentDiesel) < 0.01;
+return `<tr style="${hi ? 'background:var(--green-light);font-weight:600' : ''}"><td style="padding:4px 8px;border-bottom:1px solid var(--border)">€ ${d.toFixed(3).replace('.',',')} ${hi ? '◀ actueel' : ''}</td><td style="padding:4px 8px;border-bottom:1px solid var(--border);text-align:right">${fmtP(dot)}</td></tr>`;
+}).join('');
+}
+const kuipers_body = document.getElementById('kuipers-staffel');
+if (kuipers_body) {
+kuipers_body.innerHTML = dieselPrijzen.map(d => {
+const dot = calcDOT(d, 'kuipers');
+const hi = Math.abs(d - currentDiesel) < 0.01;
+return `<tr style="${hi ? 'background:var(--green-light);font-weight:600' : ''}"><td style="padding:4px 8px;border-bottom:1px solid var(--border)">€ ${d.toFixed(3).replace('.',',')} ${hi ? '◀ actueel' : ''}</td><td style="padding:4px 8px;border-bottom:1px solid var(--border);text-align:right">${fmtP(dot)}</td></tr>`;
+}).join('');
+}
+}
+
+const I18N = {
+nl: {
+nav_dashboard:'Dashboard', nav_rates:'Tarieven & DOT', nav_calc:'Tarief berekenen',
+nav_compare:'Vervoerder kiezen', nav_invoice:'Factuur controleren',
+nav_dotformulas:'DOT-formules', nav_history:'DOT Historie',
+nav_sec_beheer:'Beheer', nav_sec_controle:'Controle',
+meta_sub:'Trendiy B.V. \u00b7 Nunspeet',
+lbl_carrier:'Vervoerder', lbl_ldm:'Laadmeters (LDM)', lbl_weight:'Gewicht (kg)',
+lbl_dest:'Bestemming',
+lbl_diesel_date:'Dieselprijs op laaddatum (\u20ac/liter excl. BTW)',
+lbl_diesel_date_short:'Dieselprijs op laaddatum (\u20ac/ltr)',
+lbl_timedel:'Tijdslevering toeslag (\u20ac)',
+lbl_transport:'Transportkosten (netto vracht) op factuur (\u20ac)',
+lbl_dot_pct:'DOT-percentage op factuur (%)',
+lbl_dot_eur:'DOT-bedrag op factuur (\u20ac)',
+lbl_tijdslev:'Tijdslevering op factuur (\u20ac)',
+lbl_wacht:'Wachturen op factuur (\u20ac)',
+lbl_extra_adres:'Extra Adres / uitleverkosten (\u20ac)',
+lbl_co2:'CO2-belasting (\u20ac)',
+lbl_overige:'Overige toeslagen (\u20ac)',
+lbl_colli:'Aantal colli op factuur',
+lbl_ldm_inv:'Laadmeters (LDM) op factuur',
+lbl_week:'Week / datum',
+lbl_diesel_hist:'Dieselprijs (\u20ac/ltr excl. BTW)',
+lbl_klep:'Kleppenservice (Kennis)',
+ttl_dashboard:'Dashboard', ttl_rates:'Tarieven & DOT', ttl_calc:'Tarief berekenen',
+ttl_compare:'Vervoerder kiezen', ttl_invoice:'Factuur controleren',
+ttl_dotformulas:'DOT-formules & staffels', ttl_history:'DOT Historie',
+welcome_title:'Transport Control',
+welcome_sub:'Trendiy B.V. \u00b7 Nunspeet',
+welcome_intro:'Welkom bij de Trendiy Transport Control tool. Hiermee kun je snel transporttarieven berekenen, vervoerders vergelijken en facturen controleren aan de hand van de offi\u00ebele tariefkaarten en DOT-formules.',
+welcome_step1_title:'Open lokaal in Chrome of Edge',
+welcome_step1_desc:'Download het bestand via SharePoint en open het door te dubbelklikken. Werkt offline \u2014 geen installatie nodig.',
+welcome_step2_title:'Stel de actuele dieselprijs in',
+welcome_step2_desc:'Gebruik de schuifbalk op het Dashboard om de TLN-weekprijs bij te werken. Elke maandag publiceert TLN een nieuwe prijs.',
+welcome_step3_title:'Gebruik de sidebar voor navigatie',
+welcome_step3_desc:'Tarief berekenen \u2014 vul laaddatum-diesel in voor de juiste DOT \u00b7 Factuur controleren \u2014 vul bedragen over van de factuur \u00b7 DOT-formules \u2014 offici\u00eble staffels per vervoerder',
+welcome_rates_title:'Ingebouwde tarieven 2026',
+welcome_tip:'Bewaar een kopie van het bestand lokaal. Updates worden gedeeld via SharePoint \u2014 download dan de nieuwe versie.',
+welcome_btn:'Aan de slag \u2192',
+welcome_skip:'Niet meer tonen',
+btn_save_recalc:'Opslaan & herberekenen',
+btn_new_entry:'+ Nieuwe invoer',
+inv_result_empty:'Vul de factuurgegevens in om te controleren.',
+dot_slider_label:'Dieselprijs (TLN):',
+inv_readhelp_kennis:'Netto bedrag per zending = Transportkosten. Percentage v\u00f3\u00f3r "Dieseltoeslag netto bedrag" = DOT%.',
+inv_readhelp_heppner:'"Transportkosten vlgs. offerte" = Transport. Percentage na "Brandstoftoeslag" = DOT%.',
+inv_readhelp_kuipers:'Eerste bedrag per zendingsregel = Transport. "Dieseltoeslag X %" = DOT%.',
+inv_readhelp_ploeger:'Vrachttarief = Transport. DOT-clausule % = DOT%. Basis = Platts High.',
+readhelp_title:'Afleeshulp per vervoerder',
+sec_rates:'Tarieven & DOT',
+nav_vendor:'Vendor rating',
+nav_extracosts:'Bijkomende kosten', sec_rates_sub:'Alle actuele tarieven \u2014 excl. BTW \u00b7 Geldig t/m 31-12-2026',
+sec_calc:'Tarief berekenen', sec_calc_sub:'Bereken transportkosten voor een specifieke zending',
+sec_compare:'Vervoerder kiezen', sec_compare_sub:'Vergelijk alle vervoerders op basis van jouw zendinggegevens',
+sec_invoice:'Factuur controleren', sec_invoice_sub:'Vul de bedragen in van de factuur \u2014 de tool vergelijkt automatisch met de tariefkaart',
+sec_dot:'DOT-formules & staffels', sec_dot_sub:'Offici\u00eble brandstoftoeslag-formules per vervoerder \u00b7 geldig 2026',
+sec_history:'DOT Historie', sec_history_sub:'Log van alle dieselprijzen en berekende toeslagen',
+ct_overview:'Vervoerders overzicht', cs_overview_sub:'Tariefbereik 2026 (excl. BTW)',
+ct_quickstart:'Snelstart', ct_shipment:'Zendinggegevens', ct_surcharge:'Toeslag instellingen',
+ct_shipment_enter:'Zendinggegevens invoeren', ct_results:'Vergelijking resultaten',
+cs_results_sub:'Groen = laagste prijs voor deze route',
+ct_invoice_enter:'Factuurgegevens invoeren', cs_invoice_sub:'Vul bedragen over van de factuur',
+ct_verify:'Verificatieresultaat', ct_updatelog:'Update log',
+ml_diesel:'Diesel (TLN wk 14)', ml_dot_hep:'DOT Heppner NL / Spanje',
+ml_carriers:'Actieve vervoerders', ml_updated:'Laatste update',
+md_diesel_unit:'\u20ac/liter excl. BTW', md_dot_hep:'NL: oliecentrale \u00b7 ES: eigen floater',
+md_valid:'Geldig t/m 31-12-2026', md_recalc:'DOT herberekend',
+dot_hep_nl:'Heppner NL/BE', dot_plo:'Ploeger NL/BE', dot_ken:'Kennis FR', dot_kui:'Kuipers IT/PT/GR',
+dot_hep_nl_src:'Staffel oliecentrale.nl \u00b7 15e v/d mnd',
+dot_plo_src:'Platts High \u00b7 20% kostprijs \u00b7 1e mnd',
+dot_ken_src:'\u20ac0,8955 basis \u00b7 mnd gewogen gem.',
+dot_kui_src:'\u20ac0,873 basis \u00b7 1e v/d maand',
+dot_gls_src:'Energietoeslag \u00b7 zie gls.nl',
+btn_calc:'\u229f \u00a0Tarief berekenen voor een zending',
+btn_compare:'\u21c4 \u00a0Vergelijk vervoerders voor een route',
+btn_invoice:'\u25c8 \u00a0Controleer een factuur handmatig',
+btn_rates:'\u229e \u00a0Bekijk alle tarieven per vervoerder',
+th_carrier:'Vervoerder', th_dest:'Bestemming', th_unit:'Eenheid', th_status:'Status',
+th_service:'Dienst', th_base:'Basisprijs', th_total:'Totaal', th_transit:'Levertijd', th_suitable:'Geschikt',
+th_date:'Datum', th_week:'Week',
+alert_dot:'Alle DOT-formules zijn officieel ingesteld. Heppner NL/BE: staffel oliecentrale.nl. Heppner Spanje: eigen wekelijkse floater \u2014 pas het % handmatig aan. Ploeger: Platts High (20%). Kennis: \u20ac0,8955 basis. Kuipers: \u20ac0,873 basis.',
+},
+en: {
+nav_dashboard:'Dashboard', nav_rates:'Rates & Fuel', nav_calc:'Calculate rate',
+nav_compare:'Choose carrier', nav_invoice:'Check invoice',
+nav_dotformulas:'DOT formulas', nav_history:'DOT History',
+nav_sec_beheer:'Management', nav_sec_controle:'Verification',
+meta_sub:'Trendiy B.V. \u00b7 Nunspeet',
+lbl_carrier:'Carrier', lbl_ldm:'Loading metres (LDM)', lbl_weight:'Weight (kg)',
+lbl_dest:'Destination',
+lbl_diesel_date:'Diesel price on load date (\u20ac/litre excl. VAT)',
+lbl_diesel_date_short:'Diesel price on load date (\u20ac/ltr)',
+lbl_timedel:'Timed delivery surcharge (\u20ac)',
+lbl_transport:'Transport costs (net freight) on invoice (\u20ac)',
+lbl_dot_pct:'Fuel surcharge % on invoice',
+lbl_dot_eur:'Fuel surcharge amount on invoice (\u20ac)',
+lbl_tijdslev:'Timed delivery on invoice (\u20ac)',
+lbl_wacht:'Waiting hours on invoice (\u20ac)',
+lbl_extra_adres:'Extra address / delivery costs (\u20ac)',
+lbl_co2:'CO2 charge (\u20ac)',
+lbl_overige:'Other surcharges (\u20ac)',
+lbl_colli:'Number of parcels on invoice',
+lbl_ldm_inv:'Loading metres (LDM) on invoice',
+lbl_week:'Week / date',
+lbl_diesel_hist:'Diesel price (\u20ac/ltr excl. VAT)',
+lbl_klep:'Tailgate service (Kennis)',
+ttl_dashboard:'Dashboard', ttl_rates:'Rates & Fuel Surcharge', ttl_calc:'Calculate rate',
+ttl_compare:'Choose carrier', ttl_invoice:'Check invoice',
+ttl_dotformulas:'DOT formulas & rate tables', ttl_history:'DOT History',
+welcome_title:'Transport Control',
+welcome_sub:'Trendiy B.V. \u00b7 Nunspeet',
+welcome_intro:'Welcome to the Trendiy Transport Control tool. Use it to quickly calculate transport rates, compare carriers and verify invoices against official rate cards and DOT formulas.',
+welcome_step1_title:'Open locally in Chrome or Edge',
+welcome_step1_desc:'Download the file via SharePoint and open it by double-clicking. Works offline \u2014 no installation required.',
+welcome_step2_title:'Set the current diesel price',
+welcome_step2_desc:'Use the slider on the Dashboard to update the TLN weekly price. TLN publishes a new price every Monday.',
+welcome_step3_title:'Use the sidebar to navigate',
+welcome_step3_desc:'Calculate rate \u2014 enter load-date diesel for the correct DOT \u00b7 Check invoice \u2014 copy amounts from the invoice \u00b7 DOT formulas \u2014 official rate tables per carrier',
+welcome_rates_title:'Built-in rates 2026',
+welcome_tip:'Keep a local copy of the file. Updates are shared via SharePoint \u2014 download the new version when available.',
+welcome_btn:'Get started \u2192',
+welcome_skip:'Do not show again',
+btn_save_recalc:'Save & recalculate',
+btn_new_entry:'+ New entry',
+inv_result_empty:'Enter invoice details to start verification.',
+dot_slider_label:'Diesel price (TLN):',
+inv_readhelp_kennis:'Net amount per shipment = Transport costs. Percentage before "Dieseltoeslag netto bedrag" = DOT%.',
+inv_readhelp_heppner:'"Transportkosten vlgs. offerte" = Transport. Percentage after "Brandstoftoeslag" = DOT%.',
+inv_readhelp_kuipers:'First amount per shipment line = Transport. "Dieseltoeslag X %" = DOT%.',
+inv_readhelp_ploeger:'Freight rate = Transport. DOT clause % = DOT%. Base = Platts High.',
+readhelp_title:'Reading guide per carrier',
+sec_rates:'Rates & Fuel',
+nav_vendor:'Vendor rating',
+nav_extracosts:'Additional costs', sec_rates_sub:'All current rates \u2014 excl. VAT \u00b7 Valid until 31-12-2026',
+sec_calc:'Calculate rate', sec_calc_sub:'Calculate transport costs for a specific shipment',
+sec_compare:'Choose carrier', sec_compare_sub:'Compare all carriers for your shipment details',
+sec_invoice:'Check invoice', sec_invoice_sub:'Enter the amounts from the invoice \u2014 the tool compares automatically with the rate card',
+sec_dot:'DOT formulas & rate tables', sec_dot_sub:'Official fuel surcharge formulas per carrier \u00b7 valid 2026',
+sec_history:'DOT History', sec_history_sub:'Log of all diesel prices and calculated surcharges',
+ct_overview:'Carriers overview', cs_overview_sub:'Rate range 2026 (excl. VAT)',
+ct_quickstart:'Quick start', ct_shipment:'Shipment details', ct_surcharge:'Surcharge settings',
+ct_shipment_enter:'Enter shipment details', ct_results:'Comparison results',
+cs_results_sub:'Green = lowest price for this route',
+ct_invoice_enter:'Enter invoice details', cs_invoice_sub:'Copy amounts from the invoice',
+ct_verify:'Verification result', ct_updatelog:'Update log',
+ml_diesel:'Diesel (TLN wk 14)', ml_dot_hep:'DOT Heppner NL / Spain',
+ml_carriers:'Active carriers', ml_updated:'Last update',
+md_diesel_unit:'\u20ac/litre excl. VAT', md_dot_hep:'NL: oliecentrale.nl \u00b7 ES: own floater',
+md_valid:'Valid until 31-12-2026', md_recalc:'DOT recalculated',
+dot_hep_nl:'Heppner NL/BE', dot_plo:'Ploeger NL/BE', dot_ken:'Kennis FR', dot_kui:'Kuipers IT/PT/GR',
+dot_hep_nl_src:'Rate table oliecentrale.nl \u00b7 15th of month',
+dot_plo_src:'Platts High \u00b7 20% cost share \u00b7 1st of month',
+dot_ken_src:'\u20ac0.8955 base \u00b7 monthly weighted avg.',
+dot_kui_src:'\u20ac0.873 base \u00b7 1st of month',
+dot_gls_src:'Energy surcharge \u00b7 see gls.nl',
+btn_calc:'\u229f \u00a0Calculate rate for a shipment',
+btn_compare:'\u21c4 \u00a0Compare carriers for a route',
+btn_invoice:'\u25c8 \u00a0Check an invoice manually',
+btn_rates:'\u229e \u00a0View all rates per carrier',
+th_carrier:'Carrier', th_dest:'Destination', th_unit:'Unit', th_status:'Status',
+th_service:'Service', th_base:'Base rate', th_total:'Total', th_transit:'Transit', th_suitable:'Suitable',
+th_date:'Date', th_week:'Week',
+alert_dot:'All DOT formulas are officially configured. Heppner NL/BE: oliecentrale.nl rate table. Heppner Spain: own weekly floater \u2014 adjust % manually. Ploeger: Platts High (20%). Kennis: \u20ac0.8955 base. Kuipers: \u20ac0.873 base.',
+},
+pl: {
+nav_dashboard:'Pulpit', nav_rates:'Stawki & DOT', nav_calc:'Oblicz stawk\u0119',
+nav_compare:'Wybierz przewo\u017anika', nav_invoice:'Sprawd\u017a faktur\u0119',
+nav_dotformulas:'Wzory DOT', nav_history:'Historia DOT',
+nav_sec_beheer:'Zarz\u0105dzanie', nav_sec_controle:'Weryfikacja',
+meta_sub:'Trendiy B.V. \u00b7 Nunspeet',
+lbl_carrier:'Przewo\u017anik', lbl_ldm:'Metry \u0142adowne (LDM)', lbl_weight:'Waga (kg)',
+lbl_dest:'Cel',
+lbl_diesel_date:'Cena diesla w dniu za\u0142adunku (\u20ac/litr bez VAT)',
+lbl_diesel_date_short:'Cena diesla w dniu za\u0142adunku (\u20ac/l)',
+lbl_timedel:'Dop\u0142ata za dostaw\u0119 w okre\u015blonym czasie (\u20ac)',
+lbl_transport:'Koszty transportu (netto) na fakturze (\u20ac)',
+lbl_dot_pct:'Procent dop\u0142aty paliwowej na fakturze',
+lbl_dot_eur:'Kwota dop\u0142aty paliwowej na fakturze (\u20ac)',
+lbl_tijdslev:'Dostawa w okre\u015blonym czasie na fakturze (\u20ac)',
+lbl_wacht:'Godziny oczekiwania na fakturze (\u20ac)',
+lbl_extra_adres:'Dodatkowy adres / koszty dostawy (\u20ac)',
+lbl_co2:'Op\u0142ata CO2 (\u20ac)',
+lbl_overige:'Inne dop\u0142aty (\u20ac)',
+lbl_colli:'Liczba paczek na fakturze',
+lbl_ldm_inv:'Metry \u0142adowne (LDM) na fakturze',
+lbl_week:'Tydzie\u0144 / data',
+lbl_diesel_hist:'Cena diesla (\u20ac/l bez VAT)',
+lbl_klep:'Obs\u0142uga klapy (Kennis)',
+ttl_dashboard:'Pulpit', ttl_rates:'Stawki i dop\u0142ata paliwowa', ttl_calc:'Oblicz stawk\u0119',
+ttl_compare:'Wybierz przewo\u017anika', ttl_invoice:'Sprawd\u017a faktur\u0119',
+ttl_dotformulas:'Wzory DOT i tabele stawek', ttl_history:'Historia DOT',
+welcome_title:'Transport Control',
+welcome_sub:'Trendiy B.V. \u00b7 Nunspeet',
+welcome_intro:'Witamy w narz\u0119dziu Trendiy Transport Control. S\u0142u\u017cy do szybkiego obliczania stawek transportowych, por\u00f3wnywania przewo\u017anik\u00f3w i weryfikacji faktur na podstawie oficjalnych tabel stawek i wzor\u00f3w DOT.',
+welcome_step1_title:'Otw\u00f3rz lokalnie w Chrome lub Edge',
+welcome_step1_desc:'Pobierz plik przez SharePoint i otw\u00f3rz go dwukrotnym klikni\u0119ciem. Dzia\u0142a offline \u2014 nie wymaga instalacji.',
+welcome_step2_title:'Ustaw aktualn\u0105 cen\u0119 diesla',
+welcome_step2_desc:'U\u017cyj suwaka na pulpicie, aby zaktualizowa\u0107 tygodniow\u0105 cen\u0119 TLN. TLN publikuje now\u0105 cen\u0119 ka\u017cdego poniedzia\u0142ku.',
+welcome_step3_title:'U\u017cyj paska bocznego do nawigacji',
+welcome_step3_desc:'Oblicz stawk\u0119 \u2014 wprowad\u017a cen\u0119 diesla z dnia za\u0142adunku \u00b7 Sprawd\u017a faktur\u0119 \u2014 przepisz kwoty z faktury \u00b7 Wzory DOT \u2014 oficjalne tabele stawek per przewo\u017anik',
+welcome_rates_title:'Wbudowane stawki 2026',
+welcome_tip:'Zachowaj lokaln\u0105 kopi\u0119 pliku. Aktualizacje s\u0105 udost\u0119pniane przez SharePoint \u2014 pobierz now\u0105 wersj\u0119 gdy b\u0119dzie dost\u0119pna.',
+welcome_btn:'Zacznij \u2192',
+welcome_skip:'Nie pokazuj ponownie',
+btn_save_recalc:'Zapisz i przelicz',
+btn_new_entry:'+ Nowy wpis',
+inv_result_empty:'Wprowad\u017a dane faktury, aby rozpocz\u0105\u0107 weryfikacj\u0119.',
+dot_slider_label:'Cena diesla (TLN):',
+inv_readhelp_kennis:'Kwota netto per przesy\u0142ka = Koszty transportu. Procent przed "Dieseltoeslag netto bedrag" = DOT%.',
+inv_readhelp_heppner:'"Transportkosten vlgs. offerte" = Transport. Procent po "Brandstoftoeslag" = DOT%.',
+inv_readhelp_kuipers:'Pierwsza kwota w wierszu przesy\u0142ki = Transport. "Dieseltoeslag X %" = DOT%.',
+inv_readhelp_ploeger:'Stawka frachtowa = Transport. % klauzuli DOT = DOT%. Baza = Platts High.',
+readhelp_title:'Pomoc w odczycie per przewo\u017anik',
+sec_rates:'Stawki i DOT',
+nav_vendor:'Ocena dostawcy',
+nav_extracosts:'Dodatkowe koszty', sec_rates_sub:'Wszystkie aktualne stawki \u2014 bez VAT \u00b7 Wa\u017cne do 31-12-2026',
+sec_calc:'Oblicz stawk\u0119', sec_calc_sub:'Oblicz koszty transportu dla konkretnej przesy\u0142ki',
+sec_compare:'Wybierz przewo\u017anika', sec_compare_sub:'Por\u00f3wnaj wszystkich przewo\u017anik\u00f3w dla swoich danych',
+sec_invoice:'Sprawd\u017a faktur\u0119', sec_invoice_sub:'Wprowad\u017a kwoty z faktury \u2014 narz\u0119dzie por\u00f3wna automatycznie z cennik\u0105',
+sec_dot:'Wzory DOT i tabele stawek', sec_dot_sub:'Oficjalne wzory dop\u0142aty paliwowej per przewo\u017anik \u00b7 wa\u017cne 2026',
+sec_history:'Historia DOT', sec_history_sub:'Dziennik wszystkich cen diesla i obliczonych dop\u0142at',
+ct_overview:'Przegl\u0105d przewo\u017anik\u00f3w', cs_overview_sub:'Zakres stawek 2026 (bez VAT)',
+ct_quickstart:'Szybki start', ct_shipment:'Dane przesy\u0142ki', ct_surcharge:'Ustawienia dop\u0142at',
+ct_shipment_enter:'Wprowad\u017a dane przesy\u0142ki', ct_results:'Wyniki por\u00f3wnania',
+cs_results_sub:'Zielony = najni\u017csza cena dla tej trasy',
+ct_invoice_enter:'Wprowad\u017a dane faktury', cs_invoice_sub:'Przepisz kwoty z faktury',
+ct_verify:'Wynik weryfikacji', ct_updatelog:'Dziennik aktualizacji',
+ml_diesel:'Diesel (TLN tydz. 14)', ml_dot_hep:'DOT Heppner NL / Hiszpania',
+ml_carriers:'Aktywni przewo\u017anicy', ml_updated:'Ostatnia aktualizacja',
+md_diesel_unit:'\u20ac/litr bez VAT', md_dot_hep:'NL: oliecentrale.nl \u00b7 ES: w\u0142asny floater',
+md_valid:'Wa\u017cne do 31-12-2026', md_recalc:'DOT przeliczony',
+dot_hep_nl:'Heppner NL/BE', dot_plo:'Ploeger NL/BE', dot_ken:'Kennis FR', dot_kui:'Kuipers IT/PT/GR',
+dot_hep_nl_src:'Tabela oliecentrale.nl \u00b7 15. dnia miesi\u0105ca',
+dot_plo_src:'Platts High \u00b7 20% udzia\u0142 \u00b7 1. dnia miesi\u0105ca',
+dot_ken_src:'Baza \u20ac0,8955 \u00b7 \u015brednia wa\u017cona miesi\u0105ca',
+dot_kui_src:'Baza \u20ac0,873 \u00b7 1. dnia miesi\u0105ca',
+dot_gls_src:'Dop\u0142ata energetyczna \u00b7 zob. gls.nl',
+btn_calc:'\u229f \u00a0Oblicz stawk\u0119 dla przesy\u0142ki',
+btn_compare:'\u21c4 \u00a0Por\u00f3wnaj przewo\u017anik\u00f3w dla trasy',
+btn_invoice:'\u25c8 \u00a0Sprawd\u017a faktur\u0119 r\u0119cznie',
+btn_rates:'\u229e \u00a0Poka\u017c wszystkie stawki per przewo\u017anik',
+th_carrier:'Przewo\u017anik', th_dest:'Cel', th_unit:'Jednostka', th_status:'Status',
+th_service:'Us\u0142uga', th_base:'Stawka bazowa', th_total:'\u0141\u0105cznie', th_transit:'Czas dostawy', th_suitable:'Odpowiedni',
+th_date:'Data', th_week:'Tydzie\u0144',
+alert_dot:'Wszystkie wzory DOT s\u0105 oficjalnie skonfigurowane. Heppner NL/BE: tabela oliecentrale.nl. Heppner Hiszpania: w\u0142asny tygodniowy floater \u2014 dostosuj % r\u0119cznie. Ploeger: Platts High (20%). Kennis: baza \u20ac0,8955. Kuipers: baza \u20ac0,873.',
+}
+};
+
+let currentLang = 'nl';
+
+function setLang(lang) {
+currentLang = lang;
+try { localStorage.setItem('trendiy_lang', lang); } catch(e) {}
+applyLang(lang);
+
+['nl','en','pl'].forEach(l => {
+var btn = document.getElementById('lang-' + l);
+if (btn) {
+if (l === lang) {
+btn.style.background = 'rgba(255,255,255,.15)';
+btn.style.borderColor = 'rgba(255,255,255,.4)';
+btn.style.color = '#fff';
+} else {
+btn.style.background = 'transparent';
+btn.style.borderColor = 'rgba(255,255,255,.1)';
+btn.style.color = 'rgba(255,255,255,.5)';
+}
+}
+var tbBtn = document.getElementById('topbar-lang-' + l);
+if (tbBtn) {
+if (l === lang) {
+tbBtn.style.background = 'var(--accent2)';
+tbBtn.style.color = '#fff';
+tbBtn.style.borderColor = 'var(--accent2)';
+} else {
+tbBtn.style.background = 'var(--surface)';
+tbBtn.style.color = 'var(--muted)';
+tbBtn.style.borderColor = 'var(--border)';
+}
+}
+});
+}
+
+function applyLang(lang) {
+const t = I18N[lang];
+if (!t) return;
+
+document.querySelectorAll('[data-i18n]').forEach(el => {
+const key = el.getAttribute('data-i18n');
+if (t[key] !== undefined) el.innerHTML = t[key];
+});
+
+const pageId = (document.querySelector('.page.active') ? document.querySelector('.page.active').id.replace('page-','') : '');
+if (pageId) {
+const titleMap = {
+dashboard: t.ttl_dashboard, rates: t.ttl_rates, calculator: t.ttl_calc,
+compare: t.ttl_compare, invoice: t.ttl_invoice,
+'dot-formulas': t.ttl_dotformulas, history: t.ttl_history
+};
+const ttl = titleMap[pageId];
+if (ttl) document.getElementById('page-title').textContent = ttl;
+}
+
+const ws = document.getElementById('welcome-title');
+if (ws) ws.textContent = t.welcome_title;
+const wi = document.getElementById('welcome-intro-text');
+if (wi) wi.textContent = t.welcome_intro;
+const wb = document.getElementById('welcome-btn-text');
+if (wb) wb.textContent = t.welcome_btn;
+const wsk = document.getElementById('welcome-skip-label');
+if (wsk) wsk.textContent = t.welcome_skip;
+['1','2','3'].forEach(n => {
+const ht = document.getElementById('welcome-step'+n+'-title');
+const hd = document.getElementById('welcome-step'+n+'-desc');
+if (ht) ht.textContent = t['welcome_step'+n+'_title'];
+if (hd) hd.textContent = t['welcome_step'+n+'_desc'];
+});
+const wrt = document.getElementById('welcome-rates-title');
+if (wrt) wrt.textContent = t.welcome_rates_title;
+const wtp = document.getElementById('welcome-tip-text');
+if (wtp) wtp.textContent = t.welcome_tip;
+
+const dsl = document.getElementById('dot-slider-label');
+if (dsl) dsl.textContent = t.dot_slider_label;
+
+const ire = document.getElementById('inv-result-body');
+if (ire && ire.querySelector('.text-muted')) ire.querySelector('.text-muted').textContent = t.inv_result_empty;
+
+const rht = document.getElementById('readhelp-title');
+if (rht) rht.textContent = t.readhelp_title;
+['kennis','heppner','kuipers','ploeger'].forEach(c => {
+const el = document.getElementById('readhelp-'+c);
+if (el) el.textContent = t['inv_readhelp_'+c];
+});
+}
+
+function initLang() {
+let lang = 'nl';
+try { lang = localStorage.getItem('trendiy_lang') || 'nl'; } catch(e) {}
+setLang(lang);
+}
+
+function closeWelcome() {
+try {
+var skip = document.getElementById('welcome-skip');
+if (skip && skip.checked) {
+try { localStorage.setItem('trendiy_welcome_seen', '1'); } catch(e) {}
+}
+} catch(e) {}
+var overlay = document.getElementById('welcome-overlay');
+if (overlay) {
+overlay.style.display = 'none';
+}
+}
+
+function checkWelcome() {
+try {
+if (localStorage.getItem('trendiy_welcome_seen') !== '1') {
+var ov = document.getElementById('welcome-overlay');
+if (ov) ov.style.display = 'flex';
+}
+} catch(e) {}
+}
+
+var VR_KEY = 'trendiy_vendor_rating';
+var VR_CARRIERS = ['heppner','kennis','kuipers','ploeger'];
+var VR_CARRIER_NAMES = {heppner:'Heppner',kennis:'Kennis',kuipers:'Kuipers',ploeger:'Ploeger'};
+
+function loadVRData() {
+try { var r = localStorage.getItem(VR_KEY); return r ? JSON.parse(r) : {}; } catch(e) { return {}; }
+}
+function saveVRData(d) {
+try { localStorage.setItem(VR_KEY, JSON.stringify(d)); } catch(e) {}
+}
+
+function vrAutoScores(carrier, quarter) {
+var costs  = loadExtraCosts();
+var qCosts = costs.filter(function(c) {
+if (c.vervoerder !== carrier) return false;
+if (!c.datum) return false;
+var d = new Date(c.datum.split('-').reverse().join('-'));
+var q = Math.ceil((d.getMonth()+1)/3);
+return d.getFullYear() + '-Q' + q === quarter;
+});
+var allFact   = new Set(qCosts.map(function(c){return c.factuur_nr;}));
+var foutFact  = new Set(qCosts.filter(function(c){return c.type==='afwijking';}).map(function(c){return c.factuur_nr;}));
+var tarScore  = allFact.size > 0 ? Math.round((1 - foutFact.size/allFact.size)*100) : null;
+var dotFouten = qCosts.filter(function(c){return c.type==='afwijking' && c.omschrijving.toLowerCase().indexOf('dot')>=0;}).length;
+var dotScore  = allFact.size > 0 ? Math.max(0, Math.round((1 - dotFouten/Math.max(1,allFact.size))*100)) : null;
+var navraag   = qCosts.filter(function(c){return c.status==='navragen';}).length;
+var transpScore = qCosts.length > 0 ? Math.max(0, Math.round((1 - navraag/qCosts.length)*100)) : null;
+
+return {
+tarief:      tarScore,
+dot:         dotScore,
+transparantie: transpScore,
+factuurCount:  allFact.size
+};
+}
+
+function vrWeightedScore(tar, dot, transp, levering, bereikbaar) {
+var weights = [0.30, 0.20, 0.20, 0.15, 0.15];
+var scores  = [tar, dot, transp, levering, bereikbaar];
+var total = 0, wTotal = 0;
+scores.forEach(function(s, i) {
+if (s !== null && s !== undefined) { total += s * weights[i]; wTotal += weights[i]; }
+});
+return wTotal > 0 ? Math.round(total / wTotal) : null;
+}
+
+function vrGaugeSVG(score, size) {
+size = size || 110;
+var r = size * 0.38;
+var cx = size/2, cy = size/2;
+var startAngle = -210, endAngle = 30;
+var sweep = 240;
+var pct = score !== null ? Math.max(0, Math.min(100, score)) / 100 : 0;
+
+function polar(cx, cy, r, deg) {
+var rad = (deg - 90) * Math.PI / 180;
+return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+}
+
+function arcPath(cx, cy, r, startDeg, endDeg) {
+var s = polar(cx, cy, r, startDeg);
+var e = polar(cx, cy, r, endDeg);
+var large = (endDeg - startDeg) > 180 ? 1 : 0;
+return 'M ' + s[0] + ' ' + s[1] + ' A ' + r + ' ' + r + ' 0 ' + large + ' 1 ' + e[0] + ' ' + e[1];
+}
+function scoreColor(p) {
+if (p < 0.4) return '#e24b4a';
+if (p < 0.6) return '#f0953a';
+if (p < 0.75) return '#f5c842';
+if (p < 0.9) return '#8dc63f';
+return '#2d6a4a';
+}
+
+var bgStart = -210, bgEnd = 30;
+var fgStart = -210, fgEnd = -210 + sweep * pct;
+var color = score !== null ? scoreColor(pct) : '#e0ddd8';
+var strokeW = size * 0.09;
+
+var svg = '<svg class="gauge-svg" width="' + size + '" height="' + (size*0.72) + '" viewBox="0 0 ' + size + ' ' + (size*0.72) + '">';
+svg += '<path d="' + arcPath(cx, cy*1.25, r, bgStart, bgEnd) + '" fill="none" stroke="#e8e6e0" stroke-width="' + strokeW + '" stroke-linecap="round"/>';
+if (score !== null && pct > 0) {
+svg += '<path d="' + arcPath(cx, cy*1.25, r, fgStart, fgEnd) + '" fill="none" stroke="' + color + '" stroke-width="' + strokeW + '" stroke-linecap="round"/>';
+}
+svg += '</svg>';
+return {svg: svg, color: color};
+}
+
+function renderVendorRating() {
+var quarter = document.getElementById('vr-quarter').value;
+var vrData  = loadVRData();
+var gaugeEl = document.getElementById('vr-gauges');
+var detailEl = document.getElementById('vr-detail-cards');
+if (!gaugeEl || !detailEl) return;
+
+var gaugeHtml = '';
+var detailHtml = '';
+
+VR_CARRIERS.forEach(function(carrier) {
+var name = VR_CARRIER_NAMES[carrier];
+var auto = vrAutoScores(carrier, quarter);
+var stored = (vrData[quarter] && vrData[quarter][carrier]) || {};
+var levering   = stored.levering   !== undefined ? stored.levering   : null;
+var bereikbaar = stored.bereikbaar !== undefined ? stored.bereikbaar : null;
+var notes      = stored.notes || '';
+
+var overall = vrWeightedScore(auto.tarief, auto.dot, auto.transparantie, levering, bereikbaar);
+var g = vrGaugeSVG(overall, 120);
+var scoreDisp = overall !== null ? overall + '%' : '—';
+gaugeHtml += '<div class="gauge-wrap">' +
+'<div class="gauge-carrier">' + name + '</div>' +
+g.svg +
+'<div class="gauge-score" style="color:' + g.color + '">' + scoreDisp + '</div>' +
+'<div class="gauge-label">' + (auto.factuurCount > 0 ? auto.factuurCount + ' facturen' : 'Geen data') + '</div>' +
+'</div>';
+function autoVal(v) { return v !== null ? v + '%' : '<span style="color:var(--muted);font-size:11px">geen data</span>'; }
+function autoColor(v) {
+if (v === null) return 'var(--muted)';
+if (v < 40) return '#e24b4a'; if (v < 60) return '#f0953a';
+if (v < 75) return '#f5c842'; if (v < 90) return '#8dc63f';
+return '#2d6a4a';
+}
+function stars(field, current) {
+var val = current !== null ? Math.round(current / 20) : 0;
+var html = '<div class="star-row">';
+for (var i = 1; i <= 5; i++) {
+html += '<span class="star' + (i <= val ? ' on' : '') + '" ' +
+'onclick="vrSetStar(\'' + carrier + '\',\'' + field + '\',' + i + ',\'' + quarter + '\')" ' +
+'ontouchend="vrSetStar(\'' + carrier + '\',\'' + field + '\',' + i + ',\'' + quarter + '\')">' +
+'&#x2605;</span>';
+}
+html += '</div>';
+return html;
+}
+
+var overallColor = g.color;
+var overallLabel = overall !== null
+? (overall >= 90 ? 'Uitstekend' : overall >= 75 ? 'Goed' : overall >= 60 ? 'Voldoende' : overall >= 40 ? 'Matig' : 'Onvoldoende')
+: 'Onvoldoende data';
+
+detailHtml += '<div class="vr-card">' +
+'<div class="vr-card-head">' +
+'<div class="vr-carrier-name">' + name + '</div>' +
+'<div class="vr-overall" style="color:' + overallColor + '">' + overallLabel + (overall !== null ? ' \u00B7 ' + overall + '%' : '') + '</div>' +
+'</div>' +
+'<div class="vr-scores">' +
+'<div class="vr-score-item">' +
+'<div class="vr-score-label">Tariefnauwkeurigheid</div>' +
+'<div class="vr-score-val" style="color:' + autoColor(auto.tarief) + '">' + autoVal(auto.tarief) + '</div>' +
+'<div class="vr-score-auto" style="color:var(--muted)">automatisch &middot; 30%</div>' +
+'</div>' +
+'<div class="vr-score-item">' +
+'<div class="vr-score-label">DOT-consistentie</div>' +
+'<div class="vr-score-val" style="color:' + autoColor(auto.dot) + '">' + autoVal(auto.dot) + '</div>' +
+'<div class="vr-score-auto" style="color:var(--muted)">automatisch &middot; 20%</div>' +
+'</div>' +
+'<div class="vr-score-item">' +
+'<div class="vr-score-label">Transparantie</div>' +
+'<div class="vr-score-val" style="color:' + autoColor(auto.transparantie) + '">' + autoVal(auto.transparantie) + '</div>' +
+'<div class="vr-score-auto" style="color:var(--muted)">automatisch &middot; 20%</div>' +
+'</div>' +
+'<div class="vr-score-item">' +
+'<div class="vr-score-label">Levertijdprestatie</div>' +
+'<div class="vr-score-val" style="color:' + autoColor(levering) + '">' + autoVal(levering) + '</div>' +
+stars('levering', levering) +
+'<div class="vr-score-auto" style="color:var(--muted)">handmatig &middot; 15%</div>' +
+'</div>' +
+'<div class="vr-score-item">' +
+'<div class="vr-score-label">Bereikbaarheid</div>' +
+'<div class="vr-score-val" style="color:' + autoColor(bereikbaar) + '">' + autoVal(bereikbaar) + '</div>' +
+stars('bereikbaar', bereikbaar) +
+'<div class="vr-score-auto" style="color:var(--muted)">handmatig &middot; 15%</div>' +
+'</div>' +
+'</div>' +
+'<div class="vr-manual-row">' +
+'<span class="vr-manual-label" style="font-size:11px;font-weight:500;color:var(--text)">Opmerkingen kwartaal:</span>' +
+'<textarea class="vr-notes" id="vr-notes-' + carrier + '" placeholder="Bijv. vertraging wk12, goede communicatie bij schade...">' + notes + '</textarea>' +
+'<button class="vr-save-btn" onclick="vrSaveManual(\'' + carrier + '\',\'' + quarter + '\')">Opslaan</button>' +
+'</div>' +
+'</div>';
+});
+
+gaugeEl.innerHTML = gaugeHtml;
+detailEl.innerHTML = detailHtml;
+updateDashboardGauges(quarter);
+}
+
+function vrSetStar(carrier, field, stars, quarter) {
+event.preventDefault();
+var score = stars * 20;
+var vrData = loadVRData();
+if (!vrData[quarter]) vrData[quarter] = {};
+if (!vrData[quarter][carrier]) vrData[quarter][carrier] = {};
+vrData[quarter][carrier][field] = score;
+saveVRData(vrData);
+renderVendorRating();
+}
+
+function vrSaveManual(carrier, quarter) {
+var notes = document.getElementById('vr-notes-' + carrier);
+var vrData = loadVRData();
+if (!vrData[quarter]) vrData[quarter] = {};
+if (!vrData[quarter][carrier]) vrData[quarter][carrier] = {};
+if (notes) vrData[quarter][carrier].notes = notes.value;
+saveVRData(vrData);
+
+var btn = event.target;
+btn.textContent = '\u2713 Opgeslagen';
+btn.style.background = 'var(--green)';
+setTimeout(function() { btn.textContent = 'Opslaan'; btn.style.background = 'var(--accent)'; }, 1500);
+}
+
+function vrExport() {
+var quarter = document.getElementById('vr-quarter').value;
+var vrData  = loadVRData();
+var rows = [['Vervoerder','Kwartaal','Tariefnauwkeurigheid','DOT-consistentie','Transparantie','Levertijdprestatie','Bereikbaarheid','Totaalscore','Opmerkingen']];
+VR_CARRIERS.forEach(function(carrier) {
+var auto    = vrAutoScores(carrier, quarter);
+var stored  = (vrData[quarter] && vrData[quarter][carrier]) || {};
+var overall = vrWeightedScore(auto.tarief, auto.dot, auto.transparantie, stored.levering||null, stored.bereikbaar||null);
+rows.push([
+VR_CARRIER_NAMES[carrier], quarter,
+auto.tarief !== null ? auto.tarief + '%' : '',
+auto.dot !== null ? auto.dot + '%' : '',
+auto.transparantie !== null ? auto.transparantie + '%' : '',
+stored.levering !== null && stored.levering !== undefined ? stored.levering + '%' : '',
+stored.bereikbaar !== null && stored.bereikbaar !== undefined ? stored.bereikbaar + '%' : '',
+overall !== null ? overall + '%' : '',
+(stored.notes || '').replace(/,/g, ';')
+]);
+});
+var csv = rows.map(function(r){return r.map(function(v){return '"'+v+'"';}).join(',');}).join('\n');
+var blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+var url = URL.createObjectURL(blob);
+var a = document.createElement('a');
+a.href = url; a.download = 'vendor_rating_' + quarter + '.csv';
+a.click();
+URL.revokeObjectURL(url);
+}
+
+function updateDashboardGauges(quarter) {
+var el = document.getElementById('db-vendor-gauges');
+if (!el) return;
+var vrData = loadVRData();
+var html = '';
+VR_CARRIERS.forEach(function(carrier) {
+var auto    = vrAutoScores(carrier, quarter || '2026-Q2');
+var stored  = (vrData[quarter || '2026-Q2'] && vrData[quarter || '2026-Q2'][carrier]) || {};
+var overall = vrWeightedScore(auto.tarief, auto.dot, auto.transparantie, stored.levering||null, stored.bereikbaar||null);
+var g = vrGaugeSVG(overall, 90);
+var scoreDisp = overall !== null ? overall + '%' : '\u2014';
+html += '<div style="text-align:center;cursor:pointer" onclick="goTo(\'vendor-rating\')">' +
+g.svg +
+'<div style="font-size:14px;font-weight:500;color:' + g.color + ';margin:-4px 0 1px">' + scoreDisp + '</div>' +
+'<div style="font-size:10px;color:var(--muted)">' + VR_CARRIER_NAMES[carrier] + '</div>' +
+'</div>';
+});
+el.innerHTML = html;
+}
+
+var EC_KEY = 'trendiy_extra_costs';
+
+function loadExtraCosts() {
+try {
+var raw = localStorage.getItem(EC_KEY);
+return raw ? JSON.parse(raw) : [];
+} catch(e) { return []; }
+}
+
+function saveExtraCosts(arr) {
+try { localStorage.setItem(EC_KEY, JSON.stringify(arr)); } catch(e) {}
+}
+
+function registerExtraCosts(factuurData, issues) {
+
+var costs = loadExtraCosts();
+var d = factuurData;
+var now = new Date().toISOString().split('T')[0];
+var carrier = d.vervoerder || '';
+var factuur = d.factuur_nr || '';
+var dest = [d.bestemming_stad, d.bestemming_postcode, d.bestemming_land].filter(Boolean).join(' ');
+var added = 0;
+
+function addEntry(type, omschrijving, bedrag, status) {
+costs.push({
+id: Date.now() + '_' + Math.random().toString(36).substr(2,5),
+datum: d.factuur_datum || now,
+factuur_nr: factuur,
+vervoerder: carrier,
+bestemming: dest,
+type: type,
+omschrijving: omschrijving,
+bedrag: bedrag || 0,
+status: status || 'navragen'
+});
+added++;
+}
+if (d.tijdslevering_eur > 0)
+addEntry('tijdslevering', 'Tijdslevering', d.tijdslevering_eur, 'navragen');
+if (d.wachturen_eur > 0)
+addEntry('wachturen', 'Wachturen', d.wachturen_eur, 'navragen');
+if (d.extra_adres_eur > 0)
+addEntry('extra_adres', 'Extra Adres', d.extra_adres_eur, 'navragen');
+if (d.co2_belasting_eur > 0)
+addEntry('co2', 'CO2-belasting DE', d.co2_belasting_eur, 'akkoord');
+if (d.uitleverkosten_eur > 0)
+addEntry('uitleverkosten', 'Uitleverkosten ' + (d.bestemming_land||''), d.uitleverkosten_eur, 'navragen');
+issues.forEach(function(iss) {
+if (iss.type === 'err' || iss.type === 'warn') {
+addEntry('afwijking', iss.msg, null, iss.type === 'err' ? 'fout' : 'controleren');
+}
+});
+if (d.overige_toeslagen && d.overige_toeslagen.length) {
+d.overige_toeslagen.forEach(function(t) {
+addEntry('overig', t.omschrijving, t.bedrag, 'navragen');
+});
+}
+
+if (added > 0) {
+saveExtraCosts(costs);
+
+var notif = document.createElement('div');
+notif.style.cssText = 'position:fixed;bottom:70px;right:16px;background:var(--accent2);color:#fff;padding:8px 14px;border-radius:8px;font-size:12px;z-index:500;box-shadow:0 4px 12px rgba(0,0,0,.2)';
+notif.textContent = added + ' post' + (added===1?'':'en') + ' toegevoegd aan Bijkomende kosten';
+document.body.appendChild(notif);
+setTimeout(function() { notif.remove(); }, 3000);
+}
+}
+
+function ecSetView(view) {
+var listCard  = document.querySelector('#extra-costs-table').closest('.card');
+var addrCard  = document.getElementById('ec-by-address');
+var btnList   = document.getElementById('ec-view-list');
+var btnAddr   = document.getElementById('ec-view-address');
+if (!listCard || !addrCard) return;
+
+if (view === 'address') {
+listCard.style.display = 'none';
+addrCard.style.display = '';
+if (btnList) { btnList.className = 'btn btn-sm'; }
+if (btnAddr) { btnAddr.className = 'btn btn-sm btn-primary'; }
+renderExtraCostsByAddress();
+} else {
+listCard.style.display = '';
+addrCard.style.display = 'none';
+if (btnList) { btnList.className = 'btn btn-sm btn-primary'; }
+if (btnAddr) { btnAddr.className = 'btn btn-sm'; }
+renderExtraCosts();
+}
+}
+
+function renderExtraCostsByAddress() {
+var costs = loadExtraCosts();
+var tbody = document.getElementById('ec-address-table');
+if (!tbody) return;
+if (costs.length === 0) {
+tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:20px">Nog geen data beschikbaar.</td></tr>';
+return;
+}
+var byAddr = {};
+costs.forEach(function(c) {
+var key = (c.bestemming || 'Onbekend').trim();
+if (!byAddr[key]) {
+byAddr[key] = {
+bestemming: key,
+carriers: {},
+facturen: new Set(),
+tijdslevering: 0,
+wachturen: 0,
+extra_adres: 0,
+overig: 0,
+total: 0,
+open: 0
+};
+}
+var g = byAddr[key];
+if (c.factuur_nr) g.facturen.add(c.factuur_nr);
+if (c.vervoerder) g.carriers[c.vervoerder] = true;
+if (c.type === 'tijdslevering') g.tijdslevering += c.bedrag || 0;
+else if (c.type === 'wachturen') g.wachturen += c.bedrag || 0;
+else if (c.type === 'extra_adres') g.extra_adres += c.bedrag || 0;
+else g.overig += c.bedrag || 0;
+g.total += c.bedrag || 0;
+if (c.status === 'navragen' || c.status === 'controleren' || c.status === 'fout') g.open++;
+});
+var sorted = Object.values(byAddr).sort(function(a,b) { return b.total - a.total; });
+
+tbody.innerHTML = sorted.map(function(g) {
+var carriers = Object.keys(g.carriers).join(', ');
+var factCount = g.facturen.size;
+var openBadge = g.open > 0
+? '<span style="background:var(--amber-light);color:var(--amber);font-size:10px;padding:1px 6px;border-radius:8px">' + g.open + ' open</span>'
+: '<span style="background:var(--green-light);color:var(--green-text);font-size:10px;padding:1px 6px;border-radius:8px">OK</span>';
+
+return '<tr>' +
+'<td style="font-weight:500">' + g.bestemming + '</td>' +
+'<td style="font-size:12px"><span class="badge badge-green" style="font-size:10px">' + carriers + '</span></td>' +
+'<td style="text-align:center">' + factCount + '</td>' +
+'<td style="font-family:monospace;text-align:right;color:' + (g.tijdslevering>0?'var(--amber)':'var(--muted)') + '">' + (g.tijdslevering > 0 ? fmt(g.tijdslevering) : '—') + '</td>' +
+'<td style="font-family:monospace;text-align:right;color:' + (g.wachturen>0?'var(--red)':'var(--muted)') + '">' + (g.wachturen > 0 ? fmt(g.wachturen) : '—') + '</td>' +
+'<td style="font-family:monospace;text-align:right;color:' + (g.extra_adres>0?'var(--amber)':'var(--muted)') + '">' + (g.extra_adres > 0 ? fmt(g.extra_adres) : '—') + '</td>' +
+'<td style="font-family:monospace;text-align:right">' + (g.overig > 0 ? fmt(g.overig) : '—') + '</td>' +
+'<td style="font-family:monospace;text-align:right;font-weight:600">' + fmt(g.total) + '</td>' +
+'<td>' + openBadge + '</td>' +
+'</tr>';
+}).join('');
+}
+
+function renderExtraCosts() {
+var costs = loadExtraCosts();
+var filterCarrier = document.getElementById('ec-filter-carrier');
+var filterType    = document.getElementById('ec-filter-type');
+var tbody  = document.getElementById('extra-costs-table');
+var countEl = document.getElementById('ec-count');
+var totalEl = document.getElementById('ec-total');
+if (!tbody) return;
+
+var fc = filterCarrier ? filterCarrier.value : '';
+var ft = filterType    ? filterType.value    : '';
+
+var filtered = costs.filter(function(c) {
+return (!fc || c.vervoerder === fc) && (!ft || c.type === ft);
+}).sort(function(a,b) { return b.datum.localeCompare(a.datum); });
+
+if (filtered.length === 0) {
+tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px">Geen posten gevonden.</td></tr>';
+if (countEl) countEl.textContent = '0';
+if (totalEl) totalEl.textContent = '€0,00';
+return;
+}
+
+var total = filtered.reduce(function(s,c) { return s + (c.bedrag||0); }, 0);
+if (countEl) countEl.textContent = filtered.length;
+if (totalEl) totalEl.textContent = fmt(total);
+
+var statusColors = {navragen:'var(--amber)', akkoord:'var(--green)', fout:'var(--red)', controleren:'var(--amber)'};
+var statusBg     = {navragen:'var(--amber-light)', akkoord:'var(--green-light)', fout:'var(--red-light)', controleren:'var(--amber-light)'};
+
+tbody.innerHTML = filtered.map(function(c) {
+var sc = statusColors[c.status] || 'var(--muted)';
+var sb = statusBg[c.status]    || 'var(--surface2)';
+return '<tr>' +
+'<td>' + (c.datum||'') + '</td>' +
+'<td style="font-family:monospace;font-size:12px">' + (c.factuur_nr||'') + '</td>' +
+'<td><span class="badge badge-green" style="font-size:10px">' + (c.vervoerder||'') + '</span></td>' +
+'<td style="font-size:12px">' + (c.bestemming||'') + '</td>' +
+'<td style="font-size:12px">' + (c.type||'') + '</td>' +
+'<td style="font-size:12px;max-width:200px">' + (c.omschrijving||'') + '</td>' +
+'<td style="text-align:right;font-family:monospace;font-weight:500">' + (c.bedrag ? fmt(c.bedrag) : '—') + '</td>' +
+'<td><span style="font-size:11px;padding:2px 8px;border-radius:12px;background:' + sb + ';color:' + sc + '">' +
+'<select onchange="ecUpdateStatus(\'' + c.id + '\',this.value)" style="background:none;border:none;color:inherit;font-size:11px;cursor:pointer;padding:0">' +
+'<option value="navragen"' + (c.status==='navragen'?' selected':'') + '>navragen</option>' +
+'<option value="akkoord"' + (c.status==='akkoord'?' selected':'') + '>akkoord</option>' +
+'<option value="controleren"' + (c.status==='controleren'?' selected':'') + '>controleren</option>' +
+'<option value="fout"' + (c.status==='fout'?' selected':'') + '>fout</option>' +
+'</select>' +
+'</span></td>' +
+'</tr>';
+}).join('');
+
+renderExtraCostsSummary(costs);
+renderExtraCostsInsights(costs);
+}
+
+function ecUpdateStatus(id, newStatus) {
+var costs = loadExtraCosts();
+costs.forEach(function(c) { if (c.id === id) c.status = newStatus; });
+saveExtraCosts(costs);
+renderExtraCosts();
+}
+
+function renderExtraCostsSummary(costs) {
+var el = document.getElementById('extra-costs-summary');
+if (!el) return;
+var carriers = ['heppner','kennis','kuipers','ploeger'];
+var names    = {heppner:'Heppner',kennis:'Kennis',kuipers:'Kuipers',ploeger:'Ploeger'};
+el.innerHTML = carriers.map(function(c) {
+var cc = costs.filter(function(x){ return x.vervoerder === c; });
+var total = cc.reduce(function(s,x){ return s+(x.bedrag||0); },0);
+var pending = cc.filter(function(x){ return x.status==='navragen'||x.status==='controleren'||x.status==='fout'; }).length;
+return '<div class="metric-card">' +
+'<div class="metric-label">' + names[c] + '</div>' +
+'<div class="metric-value" style="font-size:18px">' + fmt(total) + '</div>' +
+'<div class="metric-delta ' + (pending>0?'delta-up':'delta-neu') + '">' + cc.length + ' posten' + (pending>0?' &middot; '+pending+' open':'') + '</div>' +
+'</div>';
+}).join('');
+}
+
+function renderExtraCostsInsights(costs) {
+var el = document.getElementById('ec-insights');
+var body = document.getElementById('ec-insights-body');
+if (!el || !body || costs.length === 0) { if(el) el.style.display='none'; return; }
+el.style.display = '';
+
+var lines = [];
+
+var typeCount = {};
+costs.forEach(function(c) { typeCount[c.type] = (typeCount[c.type]||0)+1; });
+var topType = Object.keys(typeCount).sort(function(a,b){return typeCount[b]-typeCount[a];})[0];
+if (topType) lines.push('Meest voorkomende post: <strong>' + topType + '</strong> (' + typeCount[topType] + 'x)');
+var tl = costs.filter(function(c){return c.type==='tijdslevering';});
+if (tl.length > 0) {
+var avg = tl.reduce(function(s,c){return s+(c.bedrag||0);},0) / tl.length;
+lines.push('Gemiddelde tijdslevering: <strong>' + fmt(avg) + '</strong> over ' + tl.length + ' facturen');
+}
+var pending = costs.filter(function(c){return c.status==='navragen';});
+if (pending.length > 0) {
+var pendTotal = pending.reduce(function(s,c){return s+(c.bedrag||0);},0);
+lines.push('<span style="color:var(--amber)">&#x26A0; ' + pending.length + ' posten nog openstaand ter waarde van <strong>' + fmt(pendTotal) + '</strong> &mdash; navragen bij vervoerder</span>');
+}
+var kuiCosts = costs.filter(function(c){return c.vervoerder==='kuipers' && c.type==='tijdslevering';});
+if (kuiCosts.length >= 2) {
+lines.push('<span style="color:var(--blue)">&#x2139; Let op: controleer bij Kuipers of DOT over vracht + tijdslevering of alleen vracht wordt berekend (inconsistentie eerder geconstateerd)</span>');
+}
+
+body.innerHTML = lines.map(function(l){return '<div style="margin-bottom:6px">' + l + '</div>';}).join('');
+}
+
+function extraCostsExport() {
+var costs = loadExtraCosts();
+if (costs.length === 0) { alert('Geen posten om te exporteren.'); return; }
+var headers = ['Datum','Factuur nr','Vervoerder','Bestemming','Type','Omschrijving','Bedrag','Status'];
+var rows = costs.map(function(c) {
+return [c.datum, c.factuur_nr, c.vervoerder, c.bestemming, c.type, c.omschrijving, c.bedrag||'', c.status].map(function(v){
+return '"' + String(v||'').replace(/"/g,'""') + '"';
+}).join(',');
+});
+var csv = headers.join(',') + '\n' + rows.join('\n');
+var blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+var url = URL.createObjectURL(blob);
+var a = document.createElement('a');
+a.href = url; a.download = 'trendiy_bijkomende_kosten.csv';
+a.click();
+URL.revokeObjectURL(url);
+}
+
+function extraCostsClear() {
+if (!confirm('Weet je zeker dat je alle geregistreerde bijkomende kosten wilt wissen?')) return;
+saveExtraCosts([]);
+renderExtraCosts();
+}
+
+function numParse(str) {
+if (!str) return null;
+
+var s = String(str).replace(/\s/g,'');
+if (/^[\d.]+,\d{2}$/.test(s)) {
+s = s.replace(/\./g,'').replace(',','.');
+} else if (/^[\d,]+\.\d{2}$/.test(s)) {
+s = s.replace(/,/g,'');
+} else {
+s = s.replace(',','.');
+}
+var n = parseFloat(s);
+return isNaN(n) ? null : n;
+}
+
+function regexNum(text, pattern) {
+var m = text.match(pattern);
+if (!m) return null;
+return numParse(m[1]);
+}
+
+function invParsePloeger(text) {
+var data = { vervoerder: 'ploeger' };
+var m = text.match(/Nummer[:\s]+?(\d{6,7})/);
+data.factuur_nr = m ? m[1] : '';
+m = text.match(/Datum[:\s]+?(\d{2}-\d{2}-(?:\d{4}|\d{2}))/);
+if (m) {
+var parts = m[1].split('-');
+if (parts[2].length === 2) parts[2] = '20' + parts[2];
+data.factuur_datum = parts[2] + '-' + parts[1] + '-' + parts[0];
+}
+data.bestemming_land = /\bBE\b|Belgi|WILLEBROEK|BORNEM/i.test(text) ? 'BE' : 'NL';
+data.transport_basis = regexNum(text, /Uitgevoerde transporten[^\d]+([\d.]+,[\d]{2})/);
+data.brandstoftoeslag_eur = regexNum(text, /Dieseltoeslag Benelux[^\d]+([\d.]+,[\d]{2})/);
+if (data.transport_basis && data.brandstoftoeslag_eur) {
+data.brandstoftoeslag_pct = Math.round(data.brandstoftoeslag_eur / data.transport_basis * 1000) / 10;
+}
+data.wachturen_eur = regexNum(text, /Wachturen[^\d]+([\d.]+,[\d]{2})/);
+data.totaal_excl_btw = regexNum(text, /hoog tarief\s+([\d.]+,[\d]{2})/);
+if (!data.totaal_excl_btw && data.transport_basis) {
+data.totaal_excl_btw = (data.transport_basis||0) + (data.brandstoftoeslag_eur||0) + (data.wachturen_eur||0);
+}
+var zendingen = [...text.matchAll(/Transport \(Regulier\)\s+([\d.,]+)/g)];
+data.meerdere_zendingen = zendingen.length > 1;
+
+if (zendingen.length > 0) {
+data.ploeger_zendingen = zendingen.map(function(z) {
+return { transport: numParse(z[1]) };
+});
+
+var som = data.ploeger_zendingen.reduce(function(s,z){return s+(z.transport||0);}, 0);
+data.ploeger_transport_som = Math.round(som * 100) / 100;
+}
+
+return data;
+}
+
+function invParseHeppner(text) {
+var data = { vervoerder: 'heppner' };
+var m = text.match(/Factuurnummer\s*:\s*(\d+)/);
+data.factuur_nr = m ? m[1] : '';
+m = text.match(/Factuurdatum\s*:\s*(\d{2}-\d{2}-\d{4})/);
+data.factuur_datum = m ? m[1] : '';
+m = text.match(/([\d.,]+)\s*Ldm/i);
+data.ldm = m ? numParse(m[1]) : null;
+m = text.match(/Naar:\s*[^\n]+-\s*(\d{5})\s*([^(]+)\s*\(([A-Z]{2})\)/);
+if (m) {
+data.bestemming_postcode = m[1];
+data.bestemming_stad = m[2].trim();
+data.bestemming_land = m[3];
+
+var pc2 = parseInt(m[1].substring(0,2));
+var zoneMap = {
+'A': [1,8,17,20,48], 'B': [25,26,31,43],
+'C': [9,12,19,22,28,39,42,46,50], 'D': [5,16,34,40,45,47,49],
+'E': [2,3,13,24,30,33,37,44], 'F': [4,10,14,15,23,27,32,36],
+'G': [6,11,18,21,29,41]
+};
+for (var zone in zoneMap) {
+if (zoneMap[zone].indexOf(pc2) >= 0) { data.heppner_zone = zone; break; }
+}
+}
+data.transport_basis = regexNum(text, /Transportkosten vlgs\. offerte[^\d]+([\d.]+,[\d]{2})/);
+m = text.match(/Brandstoftoeslag[^(]+\((\d+[.,]\d+)\s*%\s*\/\s*([\d.]+,[\d]{2})\)/);
+if (m) {
+data.brandstoftoeslag_pct = numParse(m[1]);
+data.brandstoftoeslag_eur = numParse(m[2]);
+}
+data.totaal_excl_btw = regexNum(text, /Subtotaal[^\d]+([\d.]+,[\d]{2})\s+\d+,\d+\s+([\d.]+,[\d]{2})/);
+if (!data.totaal_excl_btw && data.transport_basis && data.brandstoftoeslag_eur) {
+data.totaal_excl_btw = data.transport_basis + data.brandstoftoeslag_eur;
+}
+
+return data;
+}
+
+function invParseKennis(text) {
+var data = { vervoerder: 'kennis' };
+var m = text.match(/Factuurnummer\s+(\d+)/);
+data.factuur_nr = m ? m[1] : '';
+m = text.match(/(\d{1,2}-\d{1,2}-\d{4})\s*$/m);
+data.factuur_datum = m ? m[1] : '';
+data.bestemming_land = 'FR';
+data.kennis_depot = /breuil|le meux|60/i.test(text) ? '60' : '76';
+var transports = [];
+var transportMatches = text.matchAll(/(\d{5,6}\/\d+)\s+([\d]+,[\d]{2})/g);
+for (var tm of transportMatches) {
+var val = numParse(tm[2]);
+if (val && val >= 200 && val <= 1500) transports.push(val);
+}
+data.transport_basis = transports.reduce(function(a,b){return a+b;}, 0) || null;
+var dotMatches = [...text.matchAll(/(\d+[.,]\d+)\s*%\s*Dieseltoeslag netto bedrag\s+([\d.,]+)/g)];
+if (dotMatches.length > 0) {
+data.brandstoftoeslag_pct = numParse(dotMatches[0][1]);
+
+var totalDot = 0;
+dotMatches.forEach(function(dm) {
+var base = numParse(dm[2]);
+var pct  = numParse(dm[1]);
+if (base && pct) totalDot += base * pct / 100;
+});
+data.brandstoftoeslag_eur = Math.round(totalDot * 100) / 100;
+}
+var tlMatches = [...text.matchAll(/Toeslag tijdslevering\s+([\d.,]+)/g)];
+if (tlMatches.length > 0) {
+data.tijdslevering_eur = tlMatches.length * numParse(tlMatches[0][1]);
+}
+m = text.match(/21%\s*\u20ac\s*([\d.]+[.,][\d]{2})/);
+data.totaal_excl_btw = m ? numParse(m[1]) : null;
+
+return data;
+}
+
+function invParseKuipers(text) {
+var data = { vervoerder: 'kuipers' };
+// Normalize euro sign variants from PDF extraction
+text = text.replace(/ ¼/g,'€').replace(/ </g,'€');
+var m = text.match(/Factuur nr:\s*(\d+)/);
+data.factuur_nr = m ? m[1] : '';
+m = text.match(/Factuurdatum:\s*(\d{2}-\d{2}-\d{4})/);
+data.factuur_datum = m ? m[1] : '';
+var hasRivalta    = /IT-15057|Tortona|Rivalta/i.test(text);
+var hasColleferro = /IT-00034|Colleferro/i.test(text);
+var hasCastel     = /IT-29015|Castel San/i.test(text);
+var hasPT         = /Portugal|PT-/i.test(text);
+var hasGR         = /Aspropyrgos|Mandra|GR-19600/i.test(text);
+
+if (hasPT)  { data.bestemming_land = 'PT'; data.kuipers_bestemming = 'PT'; }
+else if (hasGR) { data.bestemming_land = 'GR'; data.kuipers_bestemming = 'GR'; }
+else if (hasRivalta || hasColleferro || hasCastel) {
+data.bestemming_land = 'IT';
+var dests = [];
+if (hasRivalta)    dests.push('IT-15057');
+if (hasColleferro) dests.push('IT-Colleferro');
+if (hasCastel)     dests.push('IT-29015');
+data.kuipers_bestemming = dests.join('+');
+}
+var orderMatches = [...text.matchAll(/(20260\d{4}\/\d+)\s+\d{5}\s+\d{2}-\d{2}-\d{2}[^€]+€\s*([\d.,]+)/g)];
+var transportSum = 0;
+orderMatches.forEach(function(om) {
+var val = numParse(om[2]);
+if (val && val >= 100 && val <= 5000) transportSum += val;
+});
+data.transport_basis = transportSum > 0 ? Math.round(transportSum * 100) / 100 : null;
+m = text.match(/Dieseltoeslag\s+([\d,]+)\s*%\s*€\s*([\d.]+,\d{2})\s*€\s*([\d.]+,\d{2})/);
+if (m) {
+data.brandstoftoeslag_pct = numParse(m[1]);
+data.brandstoftoeslag_eur = numParse(m[3]);
+}
+var fixMatches = [...text.matchAll(/Toeslag Fixlevering IT\s+\d+\s*€\s*[\d.,]+\s*€\s*([\d.,]+)/g)];
+if (fixMatches.length > 0) {
+var fixPer = numParse(fixMatches[0][1]);
+data.extra_adres_eur = fixMatches.length * fixPer;
+data.kuipers_fix_per   = fixPer;
+data.kuipers_fix_count = fixMatches.length;
+}
+m = text.match(/Uitleverkosten GR\s+\d+\s*€\s*[\d.,]+\s*€\s*([\d.,]+)/);
+if (m) data.uitleverkosten_eur = numParse(m[1]);
+m = text.match(/Tijdslevering\s+\d+\s+\d+\s*€\s*[\d.,]+\s*€\s*([\d.,]+)/);
+if (m) data.tijdslevering_eur = numParse(m[1]);
+m = text.match(/Wachturen\s+\d+\s+Uurtarief\s*€\s*[\d.,]+\s*€\s*([\d.,]+)/);
+if (m) data.wachturen_eur = numParse(m[1]);
+var co2Matches = [...text.matchAll(/CO2 Belasting Duitsland\s+[\d.]+\s*€\s*([\d.,]+)/g)];
+var co2Total = 0;
+co2Matches.forEach(function(cm) { co2Total += numParse(cm[1]) || 0; });
+if (co2Total > 0) data.co2_belasting_eur = Math.round(co2Total * 100) / 100;
+var kwitsMatches = [...text.matchAll(/Koerstoeslag Zwitserland\s+[\d.]+\s*€\s*([\d.,]+)/g)];
+var kwitsTotal = 0;
+kwitsMatches.forEach(function(km) { kwitsTotal += numParse(km[1]) || 0; });
+if (kwitsTotal > 0) {
+data.overige_toeslagen = [{ omschrijving: 'Koerstoeslag Zwitserland', bedrag: Math.round(kwitsTotal * 100) / 100 }];
+}
+m = text.match(/Totaal excl\.?\s*BTW[€\s]+([\d.]+,\d{2})/);
+data.totaal_excl_btw = m ? numParse(m[1]) : null;
+
+return data;
+}
+
+var INV_API_KEY = 'trendiy_inv_apikey';
+
+function loadInvApiKey() {
+try { return localStorage.getItem(INV_API_KEY) || ''; } catch(e) { return ''; }
+}
+
+function saveInvApiKey() {
+var val = document.getElementById('inv-api-key-input').value.trim();
+var msg = document.getElementById('inv-api-key-msg');
+if (!val.startsWith('sk-ant-')) {
+if (msg) { msg.textContent = 'Sleutel moet beginnen met sk-ant-'; msg.style.color = 'var(--red)'; }
+return;
+}
+try { localStorage.setItem(INV_API_KEY, val); } catch(e) {}
+if (msg) { msg.textContent = '\u2713 Opgeslagen'; msg.style.color = 'var(--green)'; }
+updateApiKeyStatus();
+}
+
+function clearInvApiKey() {
+try { localStorage.removeItem(INV_API_KEY); } catch(e) {}
+var inp = document.getElementById('inv-api-key-input');
+if (inp) inp.value = '';
+var msg = document.getElementById('inv-api-key-msg');
+if (msg) { msg.textContent = 'Sleutel gewist'; msg.style.color = 'var(--muted)'; }
+updateApiKeyStatus();
+}
+
+function checkInvApiKey() {
+var val = document.getElementById('inv-api-key-input').value.trim();
+var msg = document.getElementById('inv-api-key-msg');
+if (!msg) return;
+if (!val) { msg.textContent = ''; return; }
+msg.textContent = val.startsWith('sk-ant-') && val.length > 20 ? '\u2713 Sleutel ziet er geldig uit' : 'Begint nog niet met sk-ant-...';
+msg.style.color = val.startsWith('sk-ant-') ? 'var(--green)' : 'var(--amber)';
+}
+
+function updateApiKeyStatus() {
+var key = loadInvApiKey();
+var el = document.getElementById('inv-api-status');
+if (!el) return;
+if (key) {
+el.textContent = '\u1F511 API: ' + key.substring(0,12) + '...';
+el.style.background = 'var(--green-light)';
+el.style.color = 'var(--green-text)';
+} else {
+el.textContent = '\u2699 API-sleutel instellen';
+el.style.background = 'var(--amber-light)';
+el.style.color = 'var(--amber)';
+}
+}
+
+function toggleApiKeyPanel() {
+var panel = document.getElementById('inv-api-panel');
+if (!panel) return;
+var show = panel.style.display === 'none';
+panel.style.display = show ? '' : 'none';
+if (show) {
+var key = loadInvApiKey();
+var inp = document.getElementById('inv-api-key-input');
+if (inp && key) inp.value = key;
+}
+}
+
+function invSwitchTab(tab) {
+document.getElementById('inv-tab-pdf').style.display    = tab === 'pdf'    ? '' : 'none';
+document.getElementById('inv-tab-manual').style.display = tab === 'manual' ? '' : 'none';
+document.getElementById('tab-pdf').className    = 'inv-tab' + (tab === 'pdf'    ? ' active' : '');
+document.getElementById('tab-manual').className = 'inv-tab' + (tab === 'manual' ? ' active' : '');
+}
+
+function invDropZoneActive(active) {
+var zone = document.getElementById('inv-drop-zone');
+if (!zone) return;
+zone.style.borderColor  = active ? 'var(--accent2)' : 'var(--border)';
+zone.style.background   = active ? 'var(--green-light)' : 'var(--surface)';
+}
+
+function invHandleDrop(e) {
+e.preventDefault();
+invDropZoneActive(false);
+var f = e.dataTransfer.files[0];
+if (f && f.type === 'application/pdf') invHandleFile(f);
+}
+
+// invHandleFile: zie hierboven
+
+/* ── Offline PDF tekstlezer (geen internet nodig) ── */
+var InvPDF=(function(){
+var TINF_OK=0;
+function Tree(){this.t=new Uint16Array(16);this.trans=new Uint16Array(288);}
+function Data(s,d){this.s=s;this.i=0;this.tag=0;this.bitcount=0;this.d=d;this.di=0;}
+var sltree=new Tree(),sdtree=new Tree();
+var lb=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0];
+var lbase=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258,0,0];
+var db2=[0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
+var dbase=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577];
+function bft(lt,dt){var i;for(i=0;i<7;i++)lt.t[i]=0;lt.t[7]=24;lt.t[8]=152;lt.t[9]=112;for(i=0;i<24;i++)lt.trans[i]=256+i;for(i=0;i<144;i++)lt.trans[24+i]=i;for(i=0;i<8;i++)lt.trans[168+i]=280+i;for(i=0;i<112;i++)lt.trans[176+i]=144+i;for(i=0;i<5;i++)dt.t[i]=0;dt.t[5]=32;for(i=0;i<32;i++)dt.trans[i]=i;}
+function bt(t,lens,off,num){var offs=new Uint16Array(16),i,sum;for(i=0;i<16;i++)t.t[i]=0;for(i=0;i<num;i++)t.t[lens[off+i]]++;t.t[0]=0;for(sum=0,i=0;i<16;i++){offs[i]=sum;sum+=t.t[i];}for(i=0;i<num;i++)if(lens[off+i])t.trans[offs[lens[off+i]]++]=i;}
+function gb(d){if(!d.bitcount--){d.tag=d.s[d.i++];d.bitcount=7;}var b=d.tag&1;d.tag>>>=1;return b;}
+function rb(d,n,base){if(!n)return base;while(d.bitcount<24){d.tag|=d.s[d.i++]<<d.bitcount;d.bitcount+=8;}var v=d.tag&(0xffff>>>(16-n));d.tag>>>=n;d.bitcount-=n;return v+base;}
+function ds(d,t){while(d.bitcount<24){d.tag|=d.s[d.i++]<<d.bitcount;d.bitcount+=8;}var sum=0,cur=0,len=0;do{cur=2*cur+((d.tag>>>len)&1);if(++len,sum+=t.t[len],0<=(cur-=t.t[len]));}while(cur>=0);d.tag>>>=len;d.bitcount-=len;return t.trans[sum+cur];}
+function dt2fn(d,lt,dt){var hlit,hdist,hclen,i,num,sym,prev;var ct=new Tree(),lens=new Uint8Array(320);hlit=rb(d,5,257);hdist=rb(d,5,1);hclen=rb(d,4,4);var ci=[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];for(i=0;i<19;i++)lens[i]=0;for(i=0;i<hclen;i++)lens[ci[i]]=rb(d,3,0);bt(ct,lens,0,19);for(num=0;num<hlit+hdist;){sym=ds(d,ct);if(sym===16){prev=lens[num-1];i=rb(d,2,3);while(i--)lens[num++]=prev;}else if(sym===17){i=rb(d,3,3);while(i--)lens[num++]=0;}else if(sym===18){i=rb(d,7,11);while(i--)lens[num++]=0;}else lens[num++]=sym;}bt(lt,lens,0,hlit);bt(dt,lens,hlit,hdist);}
+function ibd(d,lt,dt2){while(1){var sym=ds(d,lt);if(sym===256)return;if(sym<256){d.d[d.di++]=sym;}else{var len,dist,offs,i;sym-=257;len=rb(d,lb[sym],lbase[sym]);var dsym=ds(d,dt2);dist=rb(d,db2[dsym],dbase[dsym]);offs=d.di-dist;for(i=offs;i<offs+len;i++)d.d[d.di++]=d.d[i%d.d.length];}}}
+function iub(d){while(d.bitcount>8){d.i--;d.bitcount-=8;}var length=d.s[d.i+1]*256+d.s[d.i];d.i+=4;for(var i=length;i--;)d.d[d.di++]=d.s[d.i++];d.bitcount=0;}
+function inflate(buf){
+  var src=buf[0]===0x78?buf.subarray(2):buf;
+  var dest=new Uint8Array(Math.max(buf.length*8,65536));
+  var d=new Data(src,dest);
+  bft(sltree,sdtree);
+  var fin,type;
+  do{fin=gb(d);type=rb(d,2,0);
+    if(type===0)iub(d);
+    else if(type===1)ibd(d,sltree,sdtree);
+    else{var lt=new Tree(),dt=new Tree();dt2fn(d,lt,dt);ibd(d,lt,dt);}
+  }while(!fin);
+  return dest.subarray(0,d.di);
+}
+function extractText(ab){
+  var bytes=new Uint8Array(ab),raw='',i;
+  for(i=0;i<bytes.length;i++)raw+=String.fromCharCode(bytes[i]);
+  var allText='',streamRe=/stream\r?\n/g,m;
+  while((m=streamRe.exec(raw))!==null){
+    var ss=m.index+m[0].length;
+    var se=raw.indexOf('endstream',ss);
+    if(se<0||se-ss>2e6)continue;
+    var dc=raw.substring(Math.max(0,m.index-400),m.index);
+    var isFlate=/FlateDecode/.test(dc);
+    var sb=new Uint8Array(se-ss);
+    for(i=0;i<sb.length;i++)sb[i]=raw.charCodeAt(ss+i)&0xff;
+    var dec=null;
+    try{dec=isFlate?inflate(sb):sb;}catch(e){continue;}
+    if(!dec||!dec.length)continue;
+    var txt='';
+    for(i=0;i<dec.length;i++)txt+=String.fromCharCode(dec[i]);
+    var blocks=txt.match(/BT[\s\S]*?ET/g)||[];
+    if(!blocks.length)blocks=[txt];
+    for(var b=0;b<blocks.length;b++){
+      var blk=blocks[b];
+      (blk.match(/\(([^)\\]*(?:\\.[^)\\]*)*)\)\s*Tj/g)||[]).forEach(function(x){allText+=x.replace(/\(([^)\\]*(?:\\.[^)\\]*)*)\)\s*Tj/,'$1')+' ';});
+      (blk.match(/\[([^\]]*)\]\s*TJ/g)||[]).forEach(function(x){(x.match(/\(([^)\\]*(?:\\.[^)\\]*)*)\)/g)||[]).forEach(function(p){allText+=p.slice(1,-1);});allText+=' ';});
+      (blk.match(/\(([^)\\]*(?:\\.[^)\\]*)*)\)'/g)||[]).forEach(function(x){allText+=x.slice(1,-2)+' ';});
+    }
+  }
+  return allText.replace(/\\n/g,' ').replace(/\\r/g,' ').replace(/\x00/g,'').replace(/\s+/g,' ').trim();
+}
+return {extractText:extractText};
+})();
+
+function invHandleFile(file) {
+if (!file) return;
+var title = document.getElementById('inv-drop-title');
+if (title) title.textContent = file.name + ' (' + Math.round(file.size/1024) + ' KB)';
+invProgress('PDF inlezen\u2026', 30);
+var reader = new FileReader();
+reader.onload = function(e) {
+  invProgress('Tekst extraheren\u2026', 60);
+  try {
+    var text = InvPDF.extractText(e.target.result);
+    if (!text || text.trim().length < 20) {
+      invProgress('Geen leesbare tekst \u2014 gebruik Handmatig invoeren.', -1);
+      return;
+    }
+    invProgress('Analyseren\u2026', 85);
+    invParseText(text);
+  } catch(err) {
+    invProgress('Fout: '+(err.message||err)+' \u2014 gebruik Handmatig invoeren.', -1);
+  }
+};
+reader.onerror = function() { invProgress('Bestand niet leesbaar.', -1); };
+reader.readAsArrayBuffer(file);
+}
+
+function invParseText(text) {
+
+var norm = text.replace(/\s+/g, ' ');
+var carrier = null;
+if (/ploeger/i.test(norm)) carrier = 'ploeger';
+else if (/heppner|segers transport/i.test(norm)) carrier = 'heppner';
+else if (/kennis transport|kennistransport/i.test(norm)) carrier = 'kennis';
+else if (/kuipers logistic|kuipers\.nl|info@kuipers/i.test(norm)) carrier = 'kuipers';
+if (!carrier) {
+if (/factuur nr:/i.test(norm) && /debiteur nr: 600124/i.test(norm)) carrier = 'kuipers';
+else if (/factuur nr:/i.test(norm) && /Factuurdatum:/i.test(norm) && /TAPA/i.test(norm)) carrier = 'heppner';
+else if (/Hazeldonk|4836 LK Breda/i.test(norm)) carrier = 'kennis';
+else if (/3846 BX Harderwijk|debiteur: 7688/i.test(norm)) carrier = 'ploeger';
+}
+
+if (!carrier) {
+
+invProgress('Vervoerder niet herkend. Tekst: ' + norm.substring(0, 200), -1);
+return;
+}
+
+var data = { vervoerder: carrier };
+
+if (carrier === 'ploeger') data = invParsePloeger(norm);
+else if (carrier === 'heppner') data = invParseHeppner(norm);
+else if (carrier === 'kennis') data = invParseKennis(norm);
+else if (carrier === 'kuipers') data = invParseKuipers(norm);
+
+invProgress('\u2713 Factuur uitgelezen (' + carrier + ')', 100);
+invShowExtracted(data);
+}
+
+function invProgress(text, pct) {
+var prog = document.getElementById('inv-progress');
+var bar  = document.getElementById('inv-progress-bar');
+var txt  = document.getElementById('inv-progress-text');
+if (!prog) return;
+prog.style.display = '';
+if (bar)  bar.style.width = (pct < 0 ? 100 : pct) + '%';
+if (bar)  bar.style.background = pct < 0 ? 'var(--red)' : 'var(--accent2)';
+if (txt)  txt.textContent = text;
+}
+
+function invCallClaude(base64, apiKey) {
+var systemPrompt = 'Je bent een expert in het analyseren van transportfacturen voor Trendiy B.V. (Nunspeet, NL). Retourneer UITSLUITEND een geldig JSON-object zonder enige andere tekst. Geen uitleg, geen markdown.\n\nJSON-formaat:\n{"vervoerder":"heppner|kennis|kuipers|ploeger|gls|ne_distriservice","factuur_nr":"string","factuur_datum":"DD-MM-YYYY","laaddatum":"DD-MM-YYYY","bestemming_land":"NL|BE|ES|FR|IT|PT|GR","bestemming_stad":"string","bestemming_postcode":"string","ldm":0,"colli":0,"gewicht_kg":0,"transport_basis":0,"brandstoftoeslag_pct":0,"brandstoftoeslag_eur":0,"tijdslevering_eur":0,"wachturen_eur":0,"extra_adres_eur":0,"co2_belasting_eur":0,"uitleverkosten_eur":0,"overige_toeslagen":[],"totaal_excl_btw":0,"heppner_zone":"A|null","kennis_depot":"60|76|null","kuipers_bestemming":"IT-29015|PT|GR|null","referentie":"","meerdere_zendingen":false}\n\nVervoerder: heppner=Heppner/Marcel Segers, kennis=Kennis Transport, kuipers=Kuipers Logistics, ploeger=Ploeger.\nHeppner zone via Spaanse postcode (eerste 2): A=01,08,17,20,48 B=25,26,31,43 C=09,12,19,22,28,39,42,46,50 D=05,16,34,40,45,47,49 E=02,03,13,24,30,33,37,44 F=04,10,14,15,23,27,32,36 G=06,11,18,21,29,41.\nBedragen als number (geen string), null als niet aanwezig.';
+
+fetch('https://api.anthropic.com/v1/messages', {
+method: 'POST',
+headers: {
+'Content-Type': 'application/json',
+'x-api-key': apiKey,
+'anthropic-version': '2023-06-01',
+'anthropic-dangerous-direct-browser-access': 'true'
+},
+body: JSON.stringify({
+model: 'claude-sonnet-4-20250514',
+max_tokens: 1000,
+system: systemPrompt,
+messages: [{
+role: 'user',
+content: [
+{ type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: base64 } },
+{ type: 'text', text: 'Analyseer deze transportfactuur en retourneer uitsluitend een JSON-object.' }
+]
+}]
+})
+})
+.then(function(r) { return r.json(); })
+.then(function(data) {
+if (data.error) throw new Error(data.error.message || 'API fout');
+var text = (data.content || []).map(function(b) { return b.text || ''; }).join('');
+var clean = text.replace(/```json|```/g, '').trim();
+var parsed = JSON.parse(clean);
+invProgress('\u2713 Uitgelezen via Claude AI', 100);
+invShowExtracted(parsed);
+invVerify(parsed);
+})
+.catch(function(err) {
+invProgress('Fout: ' + err.message, -1);
+document.getElementById('inv-result-pdf').innerHTML =
+'<div style="color:var(--red);font-size:13px">\u2717 ' + err.message + '<br><br>Controleer de API-sleutel of gebruik het handmatige formulier.</div>';
+});
+}
+
+function invShowExtracted(d) {
+var card = document.getElementById('inv-extracted');
+var body = document.getElementById('inv-extracted-body');
+var badge = document.getElementById('inv-carrier-badge');
+if (!card) return;
+var names = {heppner:'Heppner',kennis:'Kennis',kuipers:'Kuipers',ploeger:'Ploeger',gls:'GLS',ne_distriservice:'NE Distriservice'};
+if (badge) badge.textContent = names[d.vervoerder] || d.vervoerder;
+var rows = [
+['Factuurnummer', d.factuur_nr], ['Datum', d.factuur_datum], ['Laaddatum', d.laaddatum],
+['Bestemming', (d.bestemming_stad||'') + ' ' + (d.bestemming_postcode||'') + ' (' + (d.bestemming_land||'') + ')'],
+['Colli', d.colli], ['Gewicht', d.gewicht_kg ? d.gewicht_kg + ' kg' : null],
+['LDM', d.ldm ? d.ldm + ' LDM' : null],
+['Transporttarief', d.transport_basis ? fmt(d.transport_basis) : null],
+['DOT %', d.brandstoftoeslag_pct ? d.brandstoftoeslag_pct + '%' : null],
+['DOT \u20ac', d.brandstoftoeslag_eur ? fmt(d.brandstoftoeslag_eur) : null],
+['Tijdslevering', d.tijdslevering_eur ? fmt(d.tijdslevering_eur) : null],
+['Extra Adres', d.extra_adres_eur ? fmt(d.extra_adres_eur) : null],
+['CO2', d.co2_belasting_eur ? fmt(d.co2_belasting_eur) : null],
+['Uitleverkosten', d.uitleverkosten_eur ? fmt(d.uitleverkosten_eur) : null],
+['Totaal excl. BTW', d.totaal_excl_btw ? fmt(d.totaal_excl_btw) : null],
+];
+body.innerHTML = rows.filter(function(r){return r[1]!=null;}).map(function(r){
+return '<div style="display:flex;justify-content:space-between;padding:7px 14px;border-bottom:0.5px solid var(--border);font-size:13px">' +
+'<span style="color:var(--muted)">' + r[0] + '</span>' +
+'<span style="font-weight:500;font-family:monospace">' + r[1] + '</span></div>';
+}).join('');
+if (d.overige_toeslagen && d.overige_toeslagen.length) {
+body.innerHTML += d.overige_toeslagen.map(function(t){
+return '<div style="display:flex;justify-content:space-between;padding:7px 14px;border-bottom:0.5px solid var(--border);font-size:13px">' +
+'<span style="color:var(--muted)">' + t.omschrijving + '</span><span style="font-weight:500;font-family:monospace">' + fmt(t.bedrag) + '</span></div>';
+}).join('');
+}
+card.style.display = '';
+
+// Debug: toon ruwe tekst
+var debugEl = document.getElementById('inv-raw-debug');
+if (debugEl && d._rawText) {
+  debugEl.style.display = '';
+  var pre = document.getElementById('inv-raw-text');
+  if (pre) pre.textContent = d._rawText;
+}
+
+invVerify(d);
+}
+
+function invVerify(d) {
+var resultEl = document.getElementById('inv-result-pdf');
+var breakdownEl = document.getElementById('inv-breakdown');
+var breakdownBody = document.getElementById('inv-breakdown-body');
+var breakdownMeta = document.getElementById('inv-breakdown-meta');
+if (!resultEl) return;
+
+var carrier = d.vervoerder;
+var invoicedBase = parseFloat(d.transport_basis) || 0;
+var invoicedDotPct = parseFloat(d.brandstoftoeslag_pct) || 0;
+var invoicedDotEur = parseFloat(d.brandstoftoeslag_eur) || 0;
+var invoicedTotal  = parseFloat(d.totaal_excl_btw) || 0;
+var ldm = parseFloat(d.ldm) || 0;
+var issues = [];
+var calcBase = null;
+if (carrier === 'heppner' && d.heppner_zone) {
+var zoneIdx = ['A','B','C','D','E','F','G'].indexOf(d.heppner_zone);
+var hr = HEPPNER.find(function(r){return ldm <= r[0]+0.001;}) || HEPPNER[HEPPNER.length-1];
+calcBase = zoneIdx >= 0 ? hr[zoneIdx+2] : null;
+} else if (carrier === 'ploeger') {
+if (d.meerdere_zendingen) {
+calcBase = null;
+issues.push({type:'info', msg:'Ploeger: meerdere zendingen op één factuur — transporttarieven per zending controleren via bijlage'});
+} else {
+var pt = d.bestemming_land === 'BE' ? PLOEGER_BE : PLOEGER_NL;
+var pr = pt.find(function(r){return ldm <= r[0]+0.001;}) || pt[pt.length-1];
+calcBase = pr[1];
+}
+} else if (carrier === 'kennis') {
+var kr = KENNIS.find(function(r){return ldm <= r[0]+0.001;}) || KENNIS[KENNIS.length-1];
+calcBase = d.kennis_depot === '76' ? kr[2] : kr[1];
+} else if (carrier === 'kuipers') {
+var kur = KUIPERS.find(function(r){return ldm <= r[0]+0.001;}) || KUIPERS[KUIPERS.length-1];
+var dest = d.kuipers_bestemming || '';
+var colMap = {'IT-29015':1,'IT-Colleferro':2,'IT-Rivalta':3,'PT':4,'GR':5};
+if (colMap[dest] !== undefined) calcBase = kur[colMap[dest]];
+}
+
+if (calcBase !== null) {
+var baseDiff = invoicedBase - calcBase;
+if (Math.abs(baseDiff) > 0.05) {
+issues.push({type: Math.abs(baseDiff) < 5 ? 'warn' : 'err',
+msg: 'Transporttarief: factuur ' + fmt(invoicedBase) + ' vs tariefkaart ' + fmt(calcBase) + ' (' + (baseDiff>0?'+':'') + fmt(baseDiff) + ')'});
+}
+}
+var ctype = carrier === 'ploeger' ? 'ploeger' : carrier === 'kennis' ? 'kennis' : carrier === 'kuipers' ? 'kuipers' : 'heppner';
+var expectedDot = calcDOT(currentDiesel, ctype);
+var dotDiff = invoicedDotEur - invoicedBase * invoicedDotPct/100;
+if (Math.abs(dotDiff) > 0.02 && invoicedDotEur > 0) {
+issues.push({type:'err', msg: 'DOT-bedrag klopt niet rekenkundig: ' + fmt(invoicedDotPct) + '% × ' + fmt(invoicedBase) + ' = ' + fmt(invoicedBase*invoicedDotPct/100) + ', factuur: ' + fmt(invoicedDotEur)});
+}
+if (d.tijdslevering_eur > 0) issues.push({type:'info', msg: 'Tijdslevering ' + fmt(d.tijdslevering_eur) + ' — niet in tariefkaart, navragen'});
+if (d.wachturen_eur > 0)    issues.push({type:'info', msg: 'Wachturen ' + fmt(d.wachturen_eur) + ' — navragen'});
+if (d.extra_adres_eur > 0)  issues.push({type:'info', msg: 'Extra Adres ' + fmt(d.extra_adres_eur) + ' — navragen'});
+if (d.uitleverkosten_eur > 0 && carrier === 'kuipers') {
+var uitExp = 58;
+var uitDiff = d.uitleverkosten_eur - uitExp;
+if (Math.abs(uitDiff) > 0.01) issues.push({type:'warn', msg: 'Uitleverkosten GR: factuur ' + fmt(d.uitleverkosten_eur) + ' vs tariefkaart ' + fmt(uitExp) + ' (' + (uitDiff>0?'+':'') + fmt(uitDiff) + ')'});
+}
+
+var hasErr  = issues.some(function(i){return i.type==='err';});
+var hasWarn = issues.some(function(i){return i.type==='warn';});
+var statusColor = hasErr ? 'var(--red)' : hasWarn ? 'var(--amber)' : 'var(--green)';
+var statusIcon  = hasErr ? '\u2717' : hasWarn ? '\u26A0' : '\u2713';
+var statusText  = hasErr ? issues.filter(function(i){return i.type!=='info';}).length + ' fout(en) gevonden' :
+hasWarn ? issues.filter(function(i){return i.type!=='info';}).length + ' aandachtspunt(en)' : 'Factuur correct';
+
+resultEl.innerHTML =
+'<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">' +
+'<div style="font-size:28px;color:' + statusColor + '">' + statusIcon + '</div>' +
+'<div><div style="font-size:15px;font-weight:600;color:' + statusColor + '">' + statusText + '</div>' +
+'<div style="font-size:12px;color:var(--muted)">' + (d.factuur_nr||'') + ' · ' + (d.factuur_datum||'') + '</div></div>' +
+'</div>' +
+issues.map(function(iss) {
+var bg = iss.type==='err' ? 'var(--red-light)' : iss.type==='warn' ? 'var(--amber-light)' : 'var(--blue-light)';
+var co = iss.type==='err' ? 'var(--red)' : iss.type==='warn' ? 'var(--amber)' : 'var(--blue)';
+var ic = iss.type==='err' ? '\u2717' : iss.type==='warn' ? '\u26A0' : '\u2139';
+return '<div style="display:flex;gap:8px;align-items:flex-start;padding:8px 10px;margin-bottom:6px;border-radius:7px;font-size:13px;background:' + bg + ';color:' + co + '">' +
+'<span>' + ic + '</span><span>' + iss.msg + '</span></div>';
+}).join('') +
+(issues.length === 0 ? '<div style="font-size:13px;color:var(--muted)">Alle bedragen kloppen met de tariefkaart.</div>' : '');
+try { registerExtraCosts(d, issues); } catch(e) {}
+if (breakdownEl && breakdownBody) {
+breakdownEl.style.display = '';
+if (breakdownMeta) breakdownMeta.textContent = (d.factuur_nr||'') + ' · ' + (d.vervoerder||'') + ' · ' + (d.bestemming_stad||'');
+var brows = [
+{label:'Transporttarief', fac:invoicedBase, exp:calcBase},
+{label:'DOT ' + invoicedDotPct + '%', fac:invoicedDotEur, exp:calcBase ? calcBase*(invoicedDotPct/100) : null},
+];
+if (d.tijdslevering_eur > 0) brows.push({label:'Tijdslevering', fac:d.tijdslevering_eur, exp:null});
+if (d.wachturen_eur > 0)    brows.push({label:'Wachturen', fac:d.wachturen_eur, exp:null});
+if (d.extra_adres_eur > 0)  brows.push({label:'Extra Adres', fac:d.extra_adres_eur, exp:null});
+if (d.co2_belasting_eur > 0) brows.push({label:'CO2-belasting', fac:d.co2_belasting_eur, exp:null});
+if (d.uitleverkosten_eur > 0) brows.push({label:'Uitleverkosten GR', fac:d.uitleverkosten_eur, exp:58});
+if (d.overige_toeslagen) d.overige_toeslagen.forEach(function(t){ brows.push({label:t.omschrijving, fac:t.bedrag, exp:null}); });
+
+breakdownBody.innerHTML = brows.map(function(r) {
+var diff = r.exp !== null ? r.fac - r.exp : null;
+var ok   = diff !== null && Math.abs(diff) < 0.02;
+var diffStr = diff === null ? '<span style="color:var(--muted);font-size:11px">navragen</span>' :
+ok ? '<span style="color:var(--green)">\u2713</span>' :
+'<span style="color:' + (diff>0?'var(--red)':'var(--green)') + '">' + (diff>0?'+':'') + fmt(diff) + '</span>';
+return '<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 16px;border-bottom:0.5px solid var(--border);font-size:13px">' +
+'<span>' + r.label + '</span>' +
+'<span style="display:flex;gap:20px;align-items:center">' +
+'<span style="color:var(--muted);font-size:12px">' + (r.exp!==null?fmt(r.exp):'\u2014') + '</span>' +
+'<span style="font-weight:500;font-family:monospace">' + fmt(r.fac) + '</span>' +
+'<span style="min-width:60px;text-align:right">' + diffStr + '</span>' +
+'</span></div>';
+}).join('') +
+'<div style="display:flex;justify-content:space-between;padding:9px 16px;font-weight:600;font-size:14px;background:var(--surface2)">' +
+'<span>Totaal excl. BTW</span><span>' + fmt(invoicedTotal) + '</span></div>';
+}
+}
+
+var ADMIN_PW_KEY = 'trendiy_admin_pw';
+var ADMIN_SESSION_KEY = 'trendiy_admin_session';
+var adminParsedData = null;
+var adminSelectedCarrier = null;
+
+function getAdminPw() {
+try { return localStorage.getItem(ADMIN_PW_KEY) || 'trendiy2026'; } catch(e) { return 'trendiy2026'; }
+}
+
+function toggleAdminLogin() {
+var modal = document.getElementById('admin-login-modal');
+if (modal) {
+modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+var inp = document.getElementById('admin-pw-input');
+if (inp) { inp.value = ''; inp.focus(); }
+var err = document.getElementById('admin-pw-error');
+if (err) err.style.display = 'none';
+}
+}
+
+function closeAdminLogin() {
+var modal = document.getElementById('admin-login-modal');
+if (modal) modal.style.display = 'none';
+}
+
+function checkAdminPw() {
+var inp = document.getElementById('admin-pw-input');
+if (!inp) return;
+var pw = inp.value;
+if (pw === getAdminPw()) {
+try { sessionStorage.setItem(ADMIN_SESSION_KEY, '1'); } catch(e) {}
+closeAdminLogin();
+showAdminNav(true);
+goTo('admin');
+} else {
+var err = document.getElementById('admin-pw-error');
+if (err) err.style.display = 'block';
+inp.value = '';
+inp.focus();
+}
+}
+
+function adminLogout() {
+try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch(e) {}
+showAdminNav(false);
+goTo('dashboard');
+}
+
+function showAdminNav(show) {
+var nav = document.getElementById('nav-admin');
+if (nav) nav.style.display = show ? '' : 'none';
+}
+
+function checkAdminSession() {
+try {
+if (sessionStorage.getItem(ADMIN_SESSION_KEY) === '1') {
+showAdminNav(true);
+}
+} catch(e) {}
+}
+
+function adminChangePw() {
+var inp = document.getElementById('admin-new-pw');
+var msg = document.getElementById('admin-pw-msg');
+if (!inp || !inp.value.trim()) return;
+try {
+localStorage.setItem(ADMIN_PW_KEY, inp.value.trim());
+if (msg) { msg.textContent = '✓ Wachtwoord opgeslagen'; msg.style.color = 'var(--green)'; }
+inp.value = '';
+} catch(e) {
+if (msg) { msg.textContent = 'Fout bij opslaan'; msg.style.color = 'var(--red)'; }
+}
+}
+
+function adminCarrierChanged() {
+var sel = document.getElementById('admin-carrier-select');
+var fmt = document.getElementById('admin-format-text');
+var sheetRow = document.getElementById('admin-sheet-row');
+adminSelectedCarrier = sel ? sel.value : '';
+adminParsedData = null;
+document.getElementById('admin-preview').style.display = 'none';
+document.getElementById('admin-apply-btn').style.display = 'none';
+document.getElementById('admin-export-btn').style.display = 'none';
+document.getElementById('admin-status').style.display = 'none';
+if (sheetRow) sheetRow.style.display = adminSelectedCarrier ? '' : 'none';
+
+var formats = {
+heppner: 'Kolommen: LDM | Zone A | Zone B | Zone C | Zone D | Zone E | Zone F | Zone G\nRijen: \u00e9\u00e9n rij per LDM-stap (bijv. 0.4, 0.5, 0.8, 1.0 ...)\nGeen header-rij vereist, of eerste rij als header.',
+ploeger: 'Twee tabbladen of twee blokken: NL en BE\nKolommen: LDM | Prijs\nRijen: \u00e9\u00e9n rij per LDM-stap',
+kennis:  'Kolommen: LDM | Depot 60 | Depot 76\nRijen: \u00e9\u00e9n rij per LDM-stap',
+kuipers: 'Kolommen: LDM | IT-29015 | IT-Colleferro | IT-Rivalta | Portugal | Griekenland\nRijen: \u00e9\u00e9n rij per LDM-stap',
+gls_parcel: 'Kolommen: Gewicht | NL | BE | DE | FR | GB | ...\nRijen: \u00e9\u00e9n rij per gewichtsklasse',
+gls_freight: 'Kolommen: LDM | NL | BE | DE | FR | ...',
+ne: 'Kolommen: Zone | Prijs per collo\nZones: NL normaal, NL B2C, Brico Plan-It'
+};
+if (fmt && adminSelectedCarrier) {
+fmt.innerHTML = '<pre style="white-space:pre-wrap;font-family:inherit;font-size:11px">' + (formats[adminSelectedCarrier] || 'Formaat onbekend') + '</pre>';
+}
+}
+
+function handleAdminDrop(e) {
+e.preventDefault();
+var zone = document.getElementById('admin-drop-zone');
+if (zone) zone.style.borderColor = 'var(--border)';
+var f = e.dataTransfer.files[0];
+if (f) handleAdminFile(f);
+}
+
+function handleAdminFile(file) {
+if (!file) return;
+if (!adminSelectedCarrier) {
+adminShowStatus('Selecteer eerst een vervoerder.', 'error');
+return;
+}
+adminShowStatus('Bestand wordt ingelezen...', 'info');
+var reader = new FileReader();
+reader.onload = function(e) {
+try {
+var data = new Uint8Array(e.target.result);
+var workbook = XLSX.read(data, { type: 'array' });
+var sheetName = document.getElementById('admin-sheet-name').value.trim();
+var sheet = sheetName && workbook.Sheets[sheetName]
+? workbook.Sheets[sheetName]
+: workbook.Sheets[workbook.SheetNames[0]];
+var rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: null });
+
+rows = rows.filter(function(r) { return r.some(function(c) { return c !== null && c !== ''; }); });
+adminParsedData = rows;
+adminShowPreview(rows);
+adminShowStatus('✓ ' + rows.length + ' rijen ingelezen uit "' + (sheetName || workbook.SheetNames[0]) + '"', 'success');
+document.getElementById('admin-apply-btn').style.display = '';
+document.getElementById('admin-export-btn').style.display = '';
+} catch(err) {
+adminShowStatus('Fout bij inlezen: ' + err.message, 'error');
+}
+};
+reader.readAsArrayBuffer(file);
+}
+
+function adminShowPreview(rows) {
+var preview = document.getElementById('admin-preview');
+var body = document.getElementById('admin-preview-body');
+if (!preview || !body) return;
+var html = '<table style="width:100%;border-collapse:collapse;font-size:11px">';
+var showRows = rows.slice(0, 8);
+showRows.forEach(function(row, i) {
+html += '<tr style="background:' + (i===0?'var(--surface2)':'') + '">';
+row.slice(0, 10).forEach(function(cell) {
+html += '<td style="padding:3px 6px;border:1px solid var(--border)">' + (cell !== null ? cell : '') + '</td>';
+});
+html += '</tr>';
+});
+if (rows.length > 8) html += '<tr><td colspan="10" style="padding:4px 6px;color:var(--muted);font-size:10px">... en nog ' + (rows.length - 8) + ' rijen</td></tr>';
+html += '</table>';
+body.innerHTML = html;
+preview.style.display = '';
+}
+
+function adminApplyRates() {
+if (!adminParsedData || !adminSelectedCarrier) return;
+var rows = adminParsedData;
+
+var dataRows = rows.filter(function(r) { return typeof r[0] === 'number'; });
+if (dataRows.length === 0) {
+
+dataRows = rows.slice(1).filter(function(r) { return r[0] !== null && !isNaN(parseFloat(r[0])); });
+}
+if (dataRows.length === 0) {
+adminShowStatus('Geen numerieke rijen gevonden. Controleer het formaat.', 'error');
+return;
+}
+
+var parsed = dataRows.map(function(r) {
+return r.map(function(c) { return c !== null && !isNaN(parseFloat(c)) ? parseFloat(c) : 0; });
+});
+var applied = false;
+if (adminSelectedCarrier === 'heppner') { window.HEPPNER = parsed; applied = true; }
+else if (adminSelectedCarrier === 'ploeger') {
+var nl = parsed.filter(function(r) { return r.length >= 2; });
+window.PLOEGER_NL = nl;
+window.PLOEGER_BE = nl;
+applied = true;
+}
+else if (adminSelectedCarrier === 'kennis') { window.KENNIS = parsed; applied = true; }
+else if (adminSelectedCarrier === 'kuipers') { window.KUIPERS = parsed; applied = true; }
+
+else if (adminSelectedCarrier === 'gls_parcel') { window.GLS_IMPORTED = parsed; applied = true; }
+else if (adminSelectedCarrier === 'ne') { window.NE_IMPORTED = parsed; applied = true; }
+
+if (applied) {
+
+var now = new Date().toLocaleDateString('nl-NL', {day:'2-digit',month:'2-digit',year:'numeric'});
+var rows_tbody = document.getElementById('admin-rate-status');
+if (rows_tbody) {
+var carrierMap = {heppner:'Heppner',ploeger:'Ploeger NL',kennis:'Kennis',kuipers:'Kuipers',gls_parcel:'GLS Parcel',ne:'NE Distriservice'};
+var name = carrierMap[adminSelectedCarrier] || adminSelectedCarrier;
+var trs = rows_tbody.querySelectorAll('tr');
+trs.forEach(function(tr) {
+if (tr.cells[0] && tr.cells[0].textContent === name) {
+tr.cells[3].textContent = parsed.length;
+tr.cells[4].textContent = now;
+tr.style.background = 'var(--green-light)';
+}
+});
+}
+adminShowStatus('✓ Tarieven van ' + adminSelectedCarrier + ' toegepast (' + parsed.length + ' rijen). Herbereken de paginas.', 'success');
+
+try { showRates(); } catch(e) {}
+try { calcUpdate(); } catch(e) {}
+try { compareAll(); } catch(e) {}
+}
+}
+
+function adminExportRates() {
+var maps = {
+heppner: window.HEPPNER, ploeger_nl: window.PLOEGER_NL,
+ploeger_be: window.PLOEGER_BE, kennis: window.KENNIS, kuipers: window.KUIPERS
+};
+var json = JSON.stringify(maps, null, 2);
+var blob = new Blob([json], {type:'application/json'});
+var url = URL.createObjectURL(blob);
+var a = document.createElement('a');
+a.href = url; a.download = 'trendiy_tarieven.json';
+a.click();
+URL.revokeObjectURL(url);
+}
+
+function adminShowStatus(msg, type) {
+var el = document.getElementById('admin-status');
+if (!el) return;
+el.style.display = '';
+el.textContent = msg;
+el.style.background = type==='success' ? 'var(--green-light)' : type==='error' ? 'var(--red-light)' : 'var(--blue-light)';
+el.style.color = type==='success' ? 'var(--green-text)' : type==='error' ? 'var(--red)' : 'var(--blue)';
+}
+
+function runInit() {
+try {
+var el = document.getElementById('db-updated');
+if (el) el.textContent = new Date().toLocaleDateString('nl-NL',{day:'2-digit',month:'2-digit'});
+} catch(e) {}
+try { checkWelcome(); } catch(e) {}
+try { checkAdminSession(); } catch(e) {}
+try { initLang(); } catch(e) {}
+try { updateDOT(2.232); } catch(e) {}
+try { calcUpdateDiesel(); } catch(e) {}
+try { calcUpdate(); } catch(e) {}
+try { compareAll(); } catch(e) {}
+try { invUpdate(); } catch(e) {}
+try { renderHistory(); } catch(e) {}
+try { updateDashboardGauges('2026-Q2'); } catch(e) {}
+}
+if (document.readyState === 'loading') {
+document.addEventListener('DOMContentLoaded', runInit);
+} else {
+runInit();
+}
+</script>
+<script>
+// SheetJS voor Excel admin (optioneel - alleen nodig met internet)
+var xlsxUrl = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
+function loadScript(url, cb) {
+var s = document.createElement('script'); s.src = url;
+s.onload = cb; s.onerror = function(){ if(cb) cb(null); };
+document.head.appendChild(s); }
+</script>
+</body>
+
+</html>
